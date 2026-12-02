@@ -2,43 +2,83 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
+    // Somente os e-mails dos noivos têm acesso administrativo total.
+    // Adicione o e-mail da Kimberly na lista abaixo se ela também for acessar o /admin.
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email != null
+        && request.auth.token.email in [
+          "benjaminfarias60@gmail.com"
+        ];
+    }
+
     // Lista oficial de convidados:
-    // - Leitura pública para autocomplete do RSVP
-    // - Atualização de status permitida no RSVP e gestão completa para noivos autenticados
+    // - Leitura pública para autocomplete no RSVP
+    // - Convidado só pode atualizar status e confirmedAt (nunca alterar nome/grupo ou criar/excluir)
+    // - Noivos autenticados (isAdmin) têm controle total
     match /guests/{guestId} {
       allow read: if true;
-      allow create, update: if true;
-      allow delete: if request.auth != null;
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'confirmedAt'])
+        && request.resource.data.status in ['confirmado', 'recusado']
+      );
     }
 
     // Confirmações de presença (RSVP):
-    // - Convidados podem enviar (create)
-    // - Somente noivos autenticados no Firebase Auth podem ler/excluir
+    // - Convidados podem apenas criar registro com campos válidos
+    // - Somente os noivos (isAdmin) podem ler, editar ou excluir
     match /rsvps/{rsvpId} {
-      allow create: if true;
-      allow read, update, delete: if request.auth != null;
+      allow create: if request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 120
+        && request.resource.data.attending is bool;
+      allow read, update, delete: if isAdmin();
     }
 
-    // Playlist colaborativa:
-    // - Convidados podem ler, sugerir e votar
-    // - Somente noivos autenticados podem excluir
+    // Playlist colaborativa em tempo real:
+    // - Convidados podem ler, adicionar músicas e votar (alterando apenas 'votes' em +1 ou -1)
+    // - Somente os noivos (isAdmin) podem excluir músicas
     match /playlist/{songId} {
-      allow read, create, update: if true;
-      allow delete: if request.auth != null;
+      allow read: if true;
+      allow create: if request.resource.data.title is string
+        && request.resource.data.title.size() >= 1
+        && request.resource.data.title.size() <= 120
+        && request.resource.data.artist is string
+        && request.resource.data.artist.size() >= 1
+        && request.resource.data.artist.size() <= 120;
+      allow update: if isAdmin() || (
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['votes'])
+        && request.resource.data.votes is int
+        && (
+          request.resource.data.votes == resource.data.votes + 1
+          || request.resource.data.votes == resource.data.votes - 1
+        )
+      );
+      allow delete: if isAdmin();
     }
 
     // Cápsula do Tempo:
-    // - Convidados podem ler e adicionar votos
-    // - Somente noivos autenticados podem excluir
+    // - Convidados podem ler e adicionar recados com tamanho limitado
+    // - Somente os noivos (isAdmin) podem editar ou excluir
     match /capsule/{noteId} {
-      allow read, create: if true;
-      allow update, delete: if request.auth != null;
+      allow read: if true;
+      allow create: if request.resource.data.author is string
+        && request.resource.data.author.size() >= 2
+        && request.resource.data.author.size() <= 80
+        && request.resource.data.prediction is string
+        && request.resource.data.prediction.size() >= 3
+        && request.resource.data.prediction.size() <= 600;
+      allow update, delete: if isAdmin();
     }
 
     // Pontuações do Quiz:
     match /quizScores/{scoreId} {
-      allow read, create: if true;
-      allow update, delete: if request.auth != null;
+      allow read: if true;
+      allow create: if request.resource.data.guestName is string
+        && request.resource.data.guestName.size() >= 2
+        && request.resource.data.guestName.size() <= 80;
+      allow update, delete: if isAdmin();
     }
   }
 }

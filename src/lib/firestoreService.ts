@@ -123,23 +123,29 @@ export async function updateGuestStatusFirebase(
   status: "pendente" | "confirmado" | "recusado"
 ): Promise<void> {
   const ref = doc(firestore, "guests", guestId);
-  const template = INITIAL_GUEST_LIST.find((g) => g.id === guestId);
+  const confirmedAt = status === "pendente" ? "" : new Date().toISOString();
 
-  await setDoc(
-    ref,
-    {
-      ...(template
-        ? {
-            name: template.name,
-            group: template.group,
-            likelihood: template.likelihood,
-          }
-        : {}),
-      status,
-      confirmedAt: status === "pendente" ? "" : new Date().toISOString(),
-    },
-    { merge: true }
-  );
+  try {
+    await updateDoc(ref, { status, confirmedAt });
+  } catch {
+    // Fallback for admin if guest doc hasn't been synced yet
+    const template = INITIAL_GUEST_LIST.find((g) => g.id === guestId);
+    await setDoc(
+      ref,
+      {
+        ...(template
+          ? {
+              name: template.name,
+              group: template.group,
+              likelihood: template.likelihood,
+            }
+          : {}),
+        status,
+        confirmedAt,
+      },
+      { merge: true }
+    );
+  }
 }
 
 // ---------- RSVP ----------

@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   onAuthStateChanged,
   signInWithEmailAndPassword,
-  createUserWithEmailAndPassword,
   GoogleAuthProvider,
   signInWithPopup,
   signOut,
@@ -47,11 +46,22 @@ import {
   CloudUpload,
 } from "lucide-react";
 
+const ALLOWED_ADMIN_EMAILS = (
+  process.env.NEXT_PUBLIC_ADMIN_EMAILS || "benjaminfarias60@gmail.com"
+)
+  .split(",")
+  .map((e) => e.trim().toLowerCase())
+  .filter(Boolean);
+
+function isAllowedAdmin(email: string | null | undefined): boolean {
+  if (!email) return false;
+  return ALLOWED_ADMIN_EMAILS.includes(email.trim().toLowerCase());
+}
+
 export default function AdminPage() {
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
 
-  const [authMode, setAuthMode] = useState<"login" | "register">("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [authError, setAuthError] = useState("");
@@ -107,7 +117,17 @@ export default function AdminPage() {
   }, []);
 
   useEffect(() => {
-    const unsub = onAuthStateChanged(auth, (currentUser) => {
+    const unsub = onAuthStateChanged(auth, async (currentUser) => {
+      if (currentUser && !isAllowedAdmin(currentUser.email)) {
+        await signOut(auth);
+        setUser(null);
+        setAuthError(
+          "Acesso negado: esta conta não está autorizada a entrar no painel dos noivos."
+        );
+        setAuthReady(true);
+        return;
+      }
+
       setUser(currentUser);
       setAuthReady(true);
       if (currentUser) {
@@ -120,21 +140,25 @@ export default function AdminPage() {
   const handleEmailAuth = async (e: React.FormEvent) => {
     e.preventDefault();
     setAuthError("");
+
+    if (!isAllowedAdmin(email)) {
+      setAuthError("Este e-mail não tem permissão de administrador.");
+      return;
+    }
+
     setAuthLoading(true);
     try {
-      if (authMode === "login") {
-        await signInWithEmailAndPassword(auth, email.trim(), password);
-      } else {
-        await createUserWithEmailAndPassword(auth, email.trim(), password);
-      }
+      await signInWithEmailAndPassword(auth, email.trim(), password);
     } catch (err: unknown) {
       const code = (err as { code?: string })?.code || "";
-      if (code === "auth/invalid-credential" || code === "auth/wrong-password") {
-        setAuthError("E-mail ou senha incorretos.");
-      } else if (code === "auth/email-already-in-use") {
-        setAuthError("Este e-mail já está cadastrado. Use a aba Entrar.");
-      } else if (code === "auth/weak-password") {
-        setAuthError("A senha precisa ter pelo menos 6 caracteres.");
+      if (
+        code === "auth/invalid-credential" ||
+        code === "auth/wrong-password" ||
+        code === "auth/user-not-found"
+      ) {
+        setAuthError(
+          "E-mail ou senha incorretos (ou usuário ainda não criado no Firebase Console > Authentication > Users)."
+        );
       } else if (code === "auth/operation-not-allowed") {
         setAuthError(
           "Ative o provedor E-mail/Senha em Authentication > Sign-in method no Firebase Console."
@@ -276,40 +300,9 @@ export default function AdminPage() {
             Painel dos Noivos
           </h1>
           <p className="text-xs text-[#A39B8F] mt-2 leading-relaxed">
-            Entre com sua conta Firebase para gerenciar a lista oficial de
-            convidados, confirmações, recados e interações em tempo real.
+            Acesso exclusivo para contas autorizadas dos noivos via Firebase
+            Authentication.
           </p>
-
-          <div className="mt-6 grid grid-cols-2 border border-[#2D3B32]">
-            <button
-              type="button"
-              onClick={() => {
-                setAuthMode("login");
-                setAuthError("");
-              }}
-              className={`py-2.5 font-mono text-[10px] uppercase tracking-[0.2em] cursor-pointer ${
-                authMode === "login"
-                  ? "bg-[#C4A47C] text-[#141A16] font-medium"
-                  : "text-[#A39B8F]"
-              }`}
-            >
-              Entrar
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setAuthMode("register");
-                setAuthError("");
-              }}
-              className={`py-2.5 font-mono text-[10px] uppercase tracking-[0.2em] cursor-pointer ${
-                authMode === "register"
-                  ? "bg-[#C4A47C] text-[#141A16] font-medium"
-                  : "text-[#A39B8F]"
-              }`}
-            >
-              Criar Conta
-            </button>
-          </div>
 
           <form onSubmit={handleEmailAuth} className="mt-6 space-y-4">
             <input
@@ -317,7 +310,7 @@ export default function AdminPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="E-mail dos noivos"
+              placeholder="E-mail autorizado dos noivos"
               className="w-full px-4 py-3.5 bg-[#141A16] border border-[#2D3B32] text-sm text-[#F6F3EC] focus:outline-none focus:border-[#C4A47C]"
             />
             <input
@@ -326,7 +319,7 @@ export default function AdminPage() {
               minLength={6}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Senha (mínimo 6 caracteres)"
+              placeholder="Senha"
               className="w-full px-4 py-3.5 bg-[#141A16] border border-[#2D3B32] text-sm text-[#F6F3EC] focus:outline-none focus:border-[#C4A47C]"
             />
             {authError && (
@@ -339,11 +332,7 @@ export default function AdminPage() {
               disabled={authLoading}
               className="w-full py-3.5 bg-[#C4A47C] text-[#141A16] font-mono text-[10px] uppercase tracking-[0.24em] font-medium hover:bg-[#D9CEBC] transition-colors cursor-pointer disabled:opacity-50"
             >
-              {authLoading
-                ? "Autenticando..."
-                : authMode === "login"
-                ? "Entrar no Painel"
-                : "Criar Conta de Administrador"}
+              {authLoading ? "Autenticando..." : "Entrar no Painel"}
             </button>
           </form>
 
