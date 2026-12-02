@@ -10,7 +10,7 @@ import {
 } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 
-const WEDDING_DATE = new Date("2027-04-10T16:30:00-03:00").getTime();
+const WEDDING_DATE = new Date("2027-04-10T16:00:00-03:00").getTime();
 
 function getTimeLeft() {
   const diff = Math.max(0, WEDDING_DATE - Date.now());

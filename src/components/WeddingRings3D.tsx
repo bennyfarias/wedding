@@ -17,7 +17,7 @@ interface Milestone {
 const MILESTONES: Milestone[] = [
   {
     id: "cerimonia",
-    time: "16h30",
+    time: "16h00",
     title: "A Cerimônia",
     subtitle: "Votos sob a luz dourada",
     description:
@@ -26,24 +26,14 @@ const MILESTONES: Milestone[] = [
     targetRy: 0.55,
   },
   {
-    id: "pordosol",
-    time: "17h45",
-    title: "Pôr do Sol & Brinde",
-    subtitle: "Música acústica e boas-vindas",
-    description:
-      "Um momento leve de celebração com espumante gelado, canapés artesanais e registros espontâneos antes da noite cair.",
-    targetRx: 0.62,
-    targetRy: 1.65,
-  },
-  {
     id: "recepcao",
-    time: "19h00",
+    time: "18h00",
     title: "Jantar & Pista",
     subtitle: "Celebração até o último acorde",
     description:
       "Mesa posta em tons de linho e verde oliva, jantar afetivo e a trilha sonora escolhida com a ajuda de cada convidado.",
     targetRx: 0.28,
-    targetRy: 2.85,
+    targetRy: 2.35,
   },
 ];
 
@@ -435,12 +425,12 @@ export default function WeddingRings3D() {
             Duas Vidas, Um Só Elo
           </h2>
           <p className="mt-4 text-sm text-[#D9CEBC]/80 leading-relaxed">
-            Gire as alianças com o dedo ou o mouse e navegue pelos três
-            capítulos planejados para o nosso grande dia.
+            Gire as alianças com o dedo ou o mouse e navegue pelos momentos
+            planejados para o nosso grande dia.
           </p>
 
           {/* Interactive Timeline Selector */}
-          <div className="mt-8 grid grid-cols-3 gap-2">
+          <div className="mt-8 grid grid-cols-2 gap-3">
             {MILESTONES.map((item, idx) => {
               const active = idx === activeMilestone;
               return (

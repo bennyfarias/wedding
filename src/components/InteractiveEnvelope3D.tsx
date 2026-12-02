@@ -106,7 +106,7 @@ export default function InteractiveEnvelope3D() {
                     <div className="flex flex-col items-center gap-1 border-x border-[#E6DEC9]">
                       <Clock className="w-3.5 h-3.5 text-[#9C7E54]" />
                       <span className="font-mono text-[9px] sm:text-[10px] uppercase tracking-wider text-[#181614]">
-                        16h30
+                        16h00
                       </span>
                     </div>
                     <div className="flex flex-col items-center gap-1">
@@ -152,37 +152,29 @@ export default function InteractiveEnvelope3D() {
                       </span>
                     </div>
 
-                    <div className="mt-5 space-y-3.5 text-sm">
-                      <div className="flex items-baseline justify-between gap-4 border-b border-[#2D3B32]/80 pb-2.5">
+                    <div className="mt-6 space-y-4 text-sm">
+                      <div className="flex items-baseline justify-between gap-4 border-b border-[#2D3B32]/80 pb-3">
                         <span className="font-mono text-[10px] text-[#C4A47C]">
-                          16h00
+                          15h30
                         </span>
                         <span className="flex-1 text-[#F6F3EC] text-xs sm:text-sm">
-                          Recepção dos convidados &amp; água aromatizada
+                          Chegada e recepção dos convidados
                         </span>
                       </div>
-                      <div className="flex items-baseline justify-between gap-4 border-b border-[#2D3B32]/80 pb-2.5">
+                      <div className="flex items-baseline justify-between gap-4 border-b border-[#2D3B32]/80 pb-3">
                         <span className="font-mono text-[10px] text-[#C4A47C]">
-                          16h30
+                          16h00
                         </span>
                         <span className="flex-1 text-[#F6F3EC] text-xs sm:text-sm">
                           Cerimônia ao ar livre &amp; troca de alianças
                         </span>
                       </div>
-                      <div className="flex items-baseline justify-between gap-4 border-b border-[#2D3B32]/80 pb-2.5">
-                        <span className="font-mono text-[10px] text-[#C4A47C]">
-                          17h45
-                        </span>
-                        <span className="flex-1 text-[#F6F3EC] text-xs sm:text-sm">
-                          Brinde do pôr do sol &amp; música acústica
-                        </span>
-                      </div>
                       <div className="flex items-baseline justify-between gap-4">
                         <span className="font-mono text-[10px] text-[#C4A47C]">
-                          19h00
+                          18h00
                         </span>
                         <span className="flex-1 text-[#F6F3EC] text-xs sm:text-sm">
-                          Jantar campestre &amp; pista de dança
+                          Jantar &amp; pista de dança
                         </span>
                       </div>
                     </div>
