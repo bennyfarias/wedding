@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import { ArrowRight, RotateCcw, Award } from "lucide-react";
+import { addQuizScoreFirebase } from "@/lib/firestoreService";
 
 const QUESTIONS = [
   {
-    question: "Em qual data Benjamin & Kimberly celebram seu casamento?",
+    question: "Em qual data Benjamin & Kimberly celebram sua aliança?",
     options: [
       "10 de Abril de 2027",
       "14 de Maio de 2027",
@@ -15,52 +16,52 @@ const QUESTIONS = [
     correct: 0,
   },
   {
-    question: "Qual cenário marcou o ensaio pré-wedding do casal?",
+    question: "O que eles mais gostam de comer?",
     options: [
-      "Centro histórico europeu",
-      "Lago, campo dourado e a Cabana Nº 1",
-      "Praia urbana ao meio-dia",
-      "Estúdio minimalista em preto e branco",
+      "Pizza artesanal",
+      "Sushi",
+      "Hambúrguer",
+      "Massas italianas",
     ],
     correct: 1,
   },
   {
-    question: "Qual paleta define a identidade visual da celebração?",
+    question: "Onde eles começaram a conversar?",
     options: [
-      "Neon e prata metálico",
-      "Vermelho rubi e preto",
-      "Linho marfim, areia e verde oliva",
-      "Azul royal e dourado vibrante",
+      "Na faculdade",
+      "Em uma cafeteria",
+      "Acampamento Maanaim",
+      "Em uma viagem de amigos",
     ],
     correct: 2,
   },
   {
-    question: "Qual é o estilo de celebração escolhido pelos noivos?",
+    question: "O que eles mais gostam de fazer juntos?",
     options: [
-      "Cerimônia ao ar livre no fim de tarde",
-      "Baile formal de gala à meia-noite",
-      "Brunch corporativo de manhã cedo",
-      "Festa temática anos 80",
+      "Assistir juntos",
+      "Fazer trilhas de madrugada",
+      "Jogar jogos de tabuleiro",
+      "Cozinhar receitas complexas",
     ],
     correct: 0,
   },
   {
-    question: "O que os convidados podem deixar na Cápsula do Tempo do site?",
+    question: "Quem ficou mais nervoso no pedido de casamento?",
     options: [
-      "Apenas fotos antigas",
-      "Conselhos e previsões para o primeiro ano de casados",
-      "Pedidos de bebidas para o bar",
-      "Sugestões de destinos de férias",
+      "O Benjamin",
+      "A Kimberly",
+      "Os pais dos noivos",
+      "O câmera",
     ],
-    correct: 1,
+    correct: 3,
   },
 ];
 
 function getRankTitle(score: number): string {
-  if (score === 5) return "Padrinho de Honra";
+  if (score === 5) return "Testemunha de Honra";
   if (score >= 4) return "Círculo Íntimo";
   if (score >= 3) return "Convidado Atento";
-  return "Pronto para a Festa";
+  return "Pronto para Celebrar";
 }
 
 export default function CoupleQuiz() {
@@ -102,21 +103,21 @@ export default function CoupleQuiz() {
   const handleSaveScore = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!guestName.trim()) return;
-    const res = await fetch("/api/quiz", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
+    try {
+      await addQuizScoreFirebase({
         guestName,
         score,
         total: QUESTIONS.length,
         title: getRankTitle(score),
-      }),
-    });
-    if (res.ok) setSaved(true);
+      });
+      setSaved(true);
+    } catch {
+      // ignore error silently
+    }
   };
 
   return (
-    <div className="bg-[#FCFBF8] border border-[#DFD7C8] p-8 sm:p-10">
+    <div className="bg-[#FCFBF8] border border-[#DFD7C8] p-6 sm:p-10">
       <div className="flex items-start justify-between gap-4 mb-8">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#8A7355]">

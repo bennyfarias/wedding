@@ -24,9 +24,9 @@ const SWATCHES = [
     note: "Tons terrosos que harmonizam com a natureza.",
   },
   {
-    name: "Sálvia Clara",
-    hex: "#8F9B8C",
-    note: "Elegância discreta para vestidos e gravatas.",
+    name: "Taupe Quente",
+    hex: "#8C7A6B",
+    note: "Elegância sóbria e atemporal para alfaiataria e vestidos.",
   },
 ];
 
@@ -49,8 +49,9 @@ export default function DressCodePalette() {
           <p className="mt-4 text-sm text-[#6A635A] leading-relaxed">
             Sugerimos tecidos fluidos, linho, alfaiataria leve e tons naturais.
             Como a cerimônia acontece ao ar livre no fim de tarde, saltos
-            blocados ou calçados confortáveis são ideais. Pedimos apenas que
-            reservem o branco puro exclusivamente para a noiva.
+            blocados ou calçados confortáveis são ideais. Pedimos gentilmente
+            que reservem o branco puro para a noiva e o verde sálvia claro para
+            as testemunhas.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">

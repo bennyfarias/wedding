@@ -1,8 +1,13 @@
 import fs from "fs";
 import path from "path";
+import { INITIAL_GUEST_LIST, type InvitedGuest } from "./guests";
+
+export type { InvitedGuest };
 
 export interface RsvpEntry {
   id: string;
+  guestId?: string;
+  guestGroup?: string;
   name: string;
   email: string;
   phone: string;
@@ -41,6 +46,7 @@ export interface QuizScore {
 }
 
 export interface WeddingDatabase {
+  guests: InvitedGuest[];
   rsvps: RsvpEntry[];
   playlist: PlaylistSong[];
   capsule: CapsuleNote[];
@@ -51,30 +57,31 @@ const DATA_DIR = path.join(process.cwd(), "data");
 const DB_PATH = path.join(DATA_DIR, "wedding-db.json");
 
 const INITIAL_DB: WeddingDatabase = {
+  guests: INITIAL_GUEST_LIST,
   rsvps: [],
   playlist: [
     {
       id: "song-1",
-      title: "Beyond",
-      artist: "Leon Bridges",
+      title: "The Craving (Jenna's Version)",
+      artist: "Twenty One Pilots",
       suggestedBy: "Benjamin & Kimberly",
-      votes: 12,
+      votes: 14,
       createdAt: "2026-11-30T12:00:00.000Z",
     },
     {
       id: "song-2",
-      title: "De Janeiro a Janeiro",
-      artist: "Roberta Campos & Nando Reis",
+      title: "Beyond",
+      artist: "Leon Bridges",
       suggestedBy: "Benjamin & Kimberly",
-      votes: 9,
+      votes: 11,
       createdAt: "2026-11-30T12:05:00.000Z",
     },
     {
       id: "song-3",
-      title: "September",
-      artist: "Earth, Wind & Fire",
-      suggestedBy: "Padrinhos",
-      votes: 7,
+      title: "Turning Page",
+      artist: "Sleeping At Last",
+      suggestedBy: "Testemunhas",
+      votes: 8,
       createdAt: "2026-11-30T12:10:00.000Z",
     },
   ],
@@ -84,7 +91,7 @@ const INITIAL_DB: WeddingDatabase = {
       author: "Família dos Noivos",
       relationship: "Pais",
       prediction:
-        "Que daqui a um ano vocês continuem se olhando com a mesma leveza desse ensaio à beira do lago.",
+        "Que Cristo seja sempre o alicerce do lar de vocês, renovando esta aliança com graça, fidelidade e um amor que reflita o Evangelho em cada estação.",
       createdAt: "2026-11-30T12:00:00.000Z",
     },
   ],
@@ -105,7 +112,13 @@ export function readDb(): WeddingDatabase {
   try {
     const raw = fs.readFileSync(DB_PATH, "utf-8");
     const parsed = JSON.parse(raw) as Partial<WeddingDatabase>;
+    const guests =
+      Array.isArray(parsed.guests) && parsed.guests.length > 0
+        ? parsed.guests
+        : INITIAL_GUEST_LIST;
+
     return {
+      guests,
       rsvps: Array.isArray(parsed.rsvps) ? parsed.rsvps : [],
       playlist: Array.isArray(parsed.playlist)
         ? parsed.playlist

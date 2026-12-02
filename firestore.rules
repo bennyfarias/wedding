@@ -1,0 +1,44 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Lista oficial de convidados:
+    // - Leitura pública para autocomplete do RSVP
+    // - Atualização de status permitida no RSVP e gestão completa para noivos autenticados
+    match /guests/{guestId} {
+      allow read: if true;
+      allow create, update: if true;
+      allow delete: if request.auth != null;
+    }
+
+    // Confirmações de presença (RSVP):
+    // - Convidados podem enviar (create)
+    // - Somente noivos autenticados no Firebase Auth podem ler/excluir
+    match /rsvps/{rsvpId} {
+      allow create: if true;
+      allow read, update, delete: if request.auth != null;
+    }
+
+    // Playlist colaborativa:
+    // - Convidados podem ler, sugerir e votar
+    // - Somente noivos autenticados podem excluir
+    match /playlist/{songId} {
+      allow read, create, update: if true;
+      allow delete: if request.auth != null;
+    }
+
+    // Cápsula do Tempo:
+    // - Convidados podem ler e adicionar votos
+    // - Somente noivos autenticados podem excluir
+    match /capsule/{noteId} {
+      allow read, create: if true;
+      allow update, delete: if request.auth != null;
+    }
+
+    // Pontuações do Quiz:
+    match /quizScores/{scoreId} {
+      allow read, create: if true;
+      allow update, delete: if request.auth != null;
+    }
+  }
+}

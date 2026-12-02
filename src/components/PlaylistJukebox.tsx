@@ -1,15 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Disc3, Plus, ArrowUp } from "lucide-react";
+import { motion } from "framer-motion";
+import { Disc3, Plus, ArrowUp, Radio } from "lucide-react";
+import {
+  subscribePlaylistFirebase,
+  addSongFirebase,
+  upvoteSongFirebase,
+  downvoteSongFirebase,
+} from "@/lib/firestoreService";
+import type { PlaylistSong } from "@/lib/db";
 
-interface PlaylistSong {
-  id: string;
-  title: string;
-  artist: string;
-  suggestedBy: string;
-  votes: number;
-}
+const VOTES_STORAGE_KEY = "bk_wedding_jukebox_votes_v1";
 
 export default function PlaylistJukebox() {
   const [songs, setSongs] = useState<PlaylistSong[]>([]);
@@ -17,69 +19,109 @@ export default function PlaylistJukebox() {
   const [artist, setArtist] = useState("");
   const [suggestedBy, setSuggestedBy] = useState("");
   const [votedIds, setVotedIds] = useState<string[]>([]);
+  const [votingId, setVotingId] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch("/api/playlist")
-      .then((r) => r.json())
-      .then((d) => setSongs(d.songs || []))
-      .catch(() => {});
+    try {
+      const saved = localStorage.getItem(VOTES_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) setVotedIds(parsed);
+      }
+    } catch {
+      // ignore storage errors
+    }
+
+    const unsubscribe = subscribePlaylistFirebase(
+      (liveSongs) => {
+        setSongs(liveSongs);
+        setError("");
+      },
+      () => {
+        setError(
+          "Conectando à playlist em tempo real... verifique as regras do Firestore."
+        );
+      }
+    );
+
+    return () => unsubscribe();
   }, []);
+
+  const persistVotes = (next: string[]) => {
+    setVotedIds(next);
+    try {
+      localStorage.setItem(VOTES_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // ignore
+    }
+  };
 
   const handleAdd = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!title.trim() || !artist.trim()) return;
     setSubmitting(true);
+    setError("");
     try {
-      const res = await fetch("/api/playlist", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ title, artist, suggestedBy }),
-      });
-      const data = await res.json();
-      if (res.ok && data.song) {
-        setSongs((prev) => [data.song, ...prev]);
-        setTitle("");
-        setArtist("");
-        setSuggestedBy("");
-      }
+      const created = await addSongFirebase({ title, artist, suggestedBy });
+      persistVotes([...votedIds, created.id]);
+      setTitle("");
+      setArtist("");
+      setSuggestedBy("");
+    } catch {
+      setError(
+        "Não foi possível adicionar a música. Verifique as regras do Firestore."
+      );
     } finally {
       setSubmitting(false);
     }
   };
 
-  const handleVote = async (id: string) => {
-    if (votedIds.includes(id)) return;
-    setVotedIds((prev) => [...prev, id]);
-    setSongs((prev) =>
-      prev
-        .map((s) => (s.id === id ? { ...s, votes: s.votes + 1 } : s))
-        .sort((a, b) => b.votes - a.votes)
-    );
-    await fetch("/api/playlist", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id }),
-    }).catch(() => {});
+  const handleToggleVote = async (id: string) => {
+    if (votingId === id) return;
+    setVotingId(id);
+    const alreadyVoted = votedIds.includes(id);
+
+    try {
+      if (alreadyVoted) {
+        persistVotes(votedIds.filter((v) => v !== id));
+        await downvoteSongFirebase(id);
+      } else {
+        persistVotes([...votedIds, id]);
+        await upvoteSongFirebase(id);
+      }
+    } catch {
+      setError("Não foi possível registrar o voto agora.");
+    } finally {
+      setVotingId(null);
+    }
   };
 
   return (
-    <div className="bg-[#1C2621] text-[#F6F3EC] p-8 sm:p-10 border border-[#2D3B32]">
+    <div className="bg-[#1C2621] text-[#F6F3EC] p-6 sm:p-10 border border-[#2D3B32]">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-8">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#C4A47C]">
-            Interação 04 — Trilha Sonora Colaborativa
-          </p>
+          <div className="flex flex-wrap items-center gap-3">
+            <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#C4A47C]">
+              Interação 04 — Trilha Sonora Colaborativa
+            </p>
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-[#141A16] border border-[#C4A47C]/35 font-mono text-[9px] uppercase tracking-[0.2em] text-[#D9CEBC]">
+              <Radio className="w-3 h-3 text-[#C4A47C] animate-pulse" />
+              Ao Vivo
+            </span>
+          </div>
           <h3 className="font-serif text-3xl sm:text-4xl font-light mt-2">
-            Jukebox da Recepção
+            Jukebox da Recepção &amp; Pista de Dança
           </h3>
           <p className="text-sm text-[#D9CEBC]/80 mt-2 max-w-lg">
-            Indique a música que não pode faltar na pista ou vote nas faixas já
-            escolhidas pelos convidados.
+            Indique músicas para a recepção ou para a pista de dança e vote nas
+            suas favoritas. A lista atualiza em tempo real para todos os
+            convidados.
           </p>
         </div>
 
-        <div className="hidden sm:flex items-center justify-center w-16 h-16 rounded-full border border-[#C4A47C]/40 bg-[#141A16]">
+        <div className="hidden sm:flex items-center justify-center w-16 h-16 rounded-full border border-[#C4A47C]/40 bg-[#141A16] shrink-0">
           <Disc3 className="w-8 h-8 text-[#C4A47C] animate-[spin_9s_linear_infinite]" />
         </div>
       </div>
@@ -95,7 +137,7 @@ export default function PlaylistJukebox() {
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="Ex: Evidências"
+              placeholder="Ex: The Craving (Jenna's Version)"
               className="w-full px-4 py-3 bg-[#141A16] border border-[#2D3B32] text-sm text-[#F6F3EC] placeholder:text-[#6A635A] focus:outline-none focus:border-[#C4A47C]"
             />
           </div>
@@ -109,7 +151,7 @@ export default function PlaylistJukebox() {
                 required
                 value={artist}
                 onChange={(e) => setArtist(e.target.value)}
-                placeholder="Ex: Chitãozinho & Xororó"
+                placeholder="Ex: Twenty One Pilots"
                 className="w-full px-4 py-3 bg-[#141A16] border border-[#2D3B32] text-sm text-[#F6F3EC] placeholder:text-[#6A635A] focus:outline-none focus:border-[#C4A47C]"
               />
             </div>
@@ -127,6 +169,8 @@ export default function PlaylistJukebox() {
             </div>
           </div>
 
+          {error && <p className="text-xs text-[#E5988B]">{error}</p>}
+
           <button
             type="submit"
             disabled={submitting}
@@ -137,13 +181,18 @@ export default function PlaylistJukebox() {
           </button>
         </form>
 
-        <div className="space-y-2.5 max-h-[290px] overflow-y-auto pr-2">
+        <div
+          data-lenis-prevent
+          className="space-y-2.5 max-h-[320px] overflow-y-auto pr-2"
+        >
           {songs.map((song, idx) => {
             const voted = votedIds.includes(song.id);
             return (
-              <div
+              <motion.div
                 key={song.id}
-                className="flex items-center justify-between gap-4 px-4 py-3.5 bg-[#141A16]/80 border border-[#2D3B32]"
+                layout
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                className="flex items-center justify-between gap-4 px-4 py-3.5 bg-[#141A16]/85 border border-[#2D3B32]"
               >
                 <div className="flex items-center gap-4 min-w-0">
                   <span className="font-mono text-xs text-[#C4A47C] w-5">
@@ -161,18 +210,19 @@ export default function PlaylistJukebox() {
 
                 <button
                   type="button"
-                  onClick={() => handleVote(song.id)}
-                  disabled={voted}
-                  className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 border font-mono text-[11px] transition-colors cursor-pointer ${
+                  onClick={() => handleToggleVote(song.id)}
+                  disabled={votingId === song.id}
+                  title={voted ? "Clique para remover voto" : "Votar nesta música"}
+                  className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 border font-mono text-[11px] transition-colors cursor-pointer ${
                     voted
-                      ? "border-[#C4A47C] bg-[#C4A47C] text-[#141A16]"
+                      ? "border-[#C4A47C] bg-[#C4A47C] text-[#141A16] font-medium"
                       : "border-[#2D3B32] text-[#D9CEBC] hover:border-[#C4A47C]"
                   }`}
                 >
-                  <ArrowUp className="w-3 h-3" />
-                  <span>{song.votes}</span>
+                  <ArrowUp className="w-3.5 h-3.5" />
+                  <span>{Math.max(0, song.votes)}</span>
                 </button>
-              </div>
+              </motion.div>
             );
           })}
         </div>

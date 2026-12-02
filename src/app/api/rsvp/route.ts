@@ -17,6 +17,7 @@ export async function GET() {
 export async function POST(req: Request) {
   try {
     const body = await req.json();
+    const guestId = body.guestId ? String(body.guestId).trim() : undefined;
     const name = String(body.name || "").trim();
     const email = String(body.email || "").trim();
     const phone = String(body.phone || "").trim();
@@ -35,8 +36,29 @@ export async function POST(req: Request) {
       );
     }
 
+    const db = readDb();
+
+    // Match invited guest by ID or exact normalized name
+    const normalize = (str: string) =>
+      str
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+
+    const matchedGuest = guestId
+      ? db.guests.find((g) => g.id === guestId)
+      : db.guests.find((g) => normalize(g.name) === normalize(name));
+
+    if (matchedGuest) {
+      matchedGuest.status = attending ? "confirmado" : "recusado";
+      matchedGuest.confirmedAt = new Date().toISOString();
+    }
+
     const entry: RsvpEntry = {
       id: `rsvp-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      guestId: matchedGuest?.id,
+      guestGroup: matchedGuest?.group,
       name,
       email,
       phone,
@@ -48,7 +70,6 @@ export async function POST(req: Request) {
       createdAt: new Date().toISOString(),
     };
 
-    const db = readDb();
     db.rsvps.unshift(entry);
     writeDb(db);
 
@@ -58,6 +79,9 @@ export async function POST(req: Request) {
       {
         ok: true,
         entry,
+        matchedGuest: matchedGuest
+          ? { id: matchedGuest.id, name: matchedGuest.name, group: matchedGuest.group }
+          : null,
         emailSent: emailStatus.sent,
       },
       { status: 201 }

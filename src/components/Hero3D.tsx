@@ -1,7 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import {
+  motion,
+  useMotionValue,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import { ArrowDown } from "lucide-react";
 
 const WEDDING_DATE = new Date("2027-04-10T16:30:00-03:00").getTime();
@@ -16,6 +22,8 @@ function getTimeLeft() {
 }
 
 export default function Hero3D() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [mobileFront, setMobileFront] = useState<0 | 1>(0);
   const [timeLeft, setTimeLeft] = useState({
     days: 0,
     hours: 0,
@@ -23,18 +31,35 @@ export default function Hero3D() {
     seconds: 0,
   });
 
+  // Scroll-linked silky parallax
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const smoothScroll = useSpring(scrollYProgress, {
+    stiffness: 75,
+    damping: 26,
+  });
+
+  const scrollBgY = useTransform(smoothScroll, [0, 1], ["0%", "18%"]);
+  const scrollBgScale = useTransform(smoothScroll, [0, 1], [1.06, 1.16]);
+  const scrollContentY = useTransform(smoothScroll, [0, 1], [0, -64]);
+  const scrollContentOpacity = useTransform(smoothScroll, [0, 0.75], [1, 0.2]);
+  const scrollCardLeftY = useTransform(smoothScroll, [0, 1], [0, -85]);
+  const scrollCardRightY = useTransform(smoothScroll, [0, 1], [0, -55]);
+
+  // Pointer 3D parallax (desktop)
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
-  const springConfig = { stiffness: 90, damping: 24 };
+  const springConfig = { stiffness: 80, damping: 24 };
   const smoothX = useSpring(mouseX, springConfig);
   const smoothY = useSpring(mouseY, springConfig);
 
   const bgX = useTransform(smoothX, [-0.5, 0.5], [14, -14]);
-  const bgY = useTransform(smoothY, [-0.5, 0.5], [10, -10]);
-  const cardLeftRotateY = useTransform(smoothX, [-0.5, 0.5], [-10, 10]);
+  const cardLeftRotateY = useTransform(smoothX, [-0.5, 0.5], [-11, 11]);
   const cardLeftRotateX = useTransform(smoothY, [-0.5, 0.5], [8, -8]);
-  const cardRightRotateY = useTransform(smoothX, [-0.5, 0.5], [10, -10]);
+  const cardRightRotateY = useTransform(smoothX, [-0.5, 0.5], [11, -11]);
   const cardRightRotateX = useTransform(smoothY, [-0.5, 0.5], [-8, 8]);
 
   useEffect(() => {
@@ -54,20 +79,21 @@ export default function Hero3D() {
   return (
     <section
       id="topo"
+      ref={sectionRef}
       onMouseMove={handleMouseMove}
-      className="relative min-h-screen w-full overflow-hidden bg-[#141A16] text-[#F6F3EC] flex flex-col justify-between perspective-1600"
+      className="relative min-h-[100svh] w-full overflow-hidden bg-[#141A16] text-[#F6F3EC] flex flex-col justify-between perspective-1600"
     >
-      {/* Background Editorial Photo with subtle 3D parallax */}
+      {/* Background Editorial Photo with scroll + mouse 3D parallax */}
       <motion.div
-        style={{ x: bgX, y: bgY, scale: 1.07 }}
-        className="absolute inset-0 z-0"
+        style={{ x: bgX, y: scrollBgY, scale: scrollBgScale }}
+        className="absolute inset-0 z-0 will-change-transform"
       >
         <img
           src="/images/prewedding-01.jpg"
           alt="Benjamin e Kimberly ao entardecer"
           className="w-full h-full object-cover object-center opacity-55"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#141A16]/75 via-[#141A16]/35 to-[#141A16]/90" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#141A16]/75 via-[#141A16]/35 to-[#18201B]" />
       </motion.div>
 
       {/* Film grain overlay */}
@@ -78,10 +104,11 @@ export default function Hero3D() {
         style={{
           rotateY: cardLeftRotateY,
           rotateX: cardLeftRotateX,
+          y: scrollCardLeftY,
         }}
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1.1, delay: 0.25 }}
+        transition={{ duration: 1.15, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
         className="hidden xl:block absolute left-10 top-1/2 -translate-y-1/2 z-20 w-56 bg-[#F6F3EC] p-2.5 pb-7 shadow-2xl border border-[#DFD7C8]/60 preserve-3d"
       >
         <div className="aspect-[3/4] overflow-hidden bg-[#1C2621]">
@@ -103,10 +130,11 @@ export default function Hero3D() {
         style={{
           rotateY: cardRightRotateY,
           rotateX: cardRightRotateX,
+          y: scrollCardRightY,
         }}
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1.1, delay: 0.4 }}
+        transition={{ duration: 1.15, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
         className="hidden xl:block absolute right-10 top-[54%] -translate-y-1/2 z-20 w-56 bg-[#F6F3EC] p-2.5 pb-7 shadow-2xl border border-[#DFD7C8]/60 preserve-3d"
       >
         <div className="aspect-[3/4] overflow-hidden bg-[#1C2621]">
@@ -125,15 +153,18 @@ export default function Hero3D() {
       </motion.div>
 
       {/* Top Spacer */}
-      <div className="h-24" />
+      <div className="h-20 sm:h-24" />
 
       {/* Center Editorial Typography */}
-      <div className="relative z-20 max-w-4xl mx-auto px-6 text-center my-auto py-12">
+      <motion.div
+        style={{ y: scrollContentY, opacity: scrollContentOpacity }}
+        className="relative z-20 max-w-4xl mx-auto px-6 text-center my-auto py-8 sm:py-12"
+      >
         <motion.p
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="font-mono text-[11px] uppercase tracking-[0.34em] text-[#D9CEBC] mb-6"
+          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+          className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.32em] text-[#D9CEBC] mb-5"
         >
           Save The Date — 10 de Abril de 2027
         </motion.p>
@@ -141,8 +172,8 @@ export default function Hero3D() {
         <motion.h1
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.1 }}
-          className="font-serif text-6xl sm:text-7xl md:text-8xl lg:text-[96px] font-light leading-[0.95] tracking-tight text-[#F6F3EC]"
+          transition={{ duration: 1, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          className="font-serif text-5xl sm:text-7xl md:text-8xl lg:text-[96px] font-light leading-[0.95] tracking-tight text-[#F6F3EC]"
         >
           Benjamin
           <span className="block sm:inline font-serif italic font-light text-[#C4A47C] mx-4">
@@ -154,19 +185,68 @@ export default function Hero3D() {
         <motion.p
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.25 }}
-          className="mt-8 max-w-xl mx-auto text-sm sm:text-base font-light text-[#EFE9DC]/85 leading-relaxed"
+          transition={{ duration: 0.9, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-6 sm:mt-8 max-w-xl mx-auto text-sm sm:text-base font-light text-[#EFE9DC]/85 leading-relaxed"
         >
-          Celebrando o começo da nossa vida juntos. Explore nosso ensaio
-          pré-wedding, abra o convite interativo e confirme sua presença para
-          este dia inesquecível.
+          Celebrando o começo da nossa vida juntos. Deslize suavemente para
+          girar nossas alianças em 3D, abrir o convite e confirmar sua presença.
         </motion.p>
+
+        {/* Mobile / Tablet Interactive 3D Polaroid Duo */}
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
+          onClick={() => setMobileFront((v) => (v === 0 ? 1 : 0))}
+          className="xl:hidden relative mx-auto mt-8 mb-2 w-56 h-44 cursor-pointer select-none"
+          aria-label="Toque para alternar as fotos do ensaio"
+        >
+          <motion.div
+            animate={{
+              rotate: mobileFront === 0 ? -7 : 8,
+              x: mobileFront === 0 ? -18 : 22,
+              y: mobileFront === 0 ? 0 : 8,
+              scale: mobileFront === 0 ? 1 : 0.92,
+              zIndex: mobileFront === 0 ? 20 : 10,
+            }}
+            transition={{ type: "spring", stiffness: 170, damping: 20 }}
+            className="absolute left-1/2 top-0 -translate-x-1/2 w-32 bg-[#F6F3EC] p-1.5 pb-4 shadow-2xl border border-[#DFD7C8]/70"
+          >
+            <div className="aspect-[3/4] overflow-hidden">
+              <img
+                src="/images/prewedding-04.jpg"
+                alt="Benjamin e Kimberly no lago"
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </motion.div>
+
+          <motion.div
+            animate={{
+              rotate: mobileFront === 1 ? -6 : 9,
+              x: mobileFront === 1 ? -14 : 24,
+              y: mobileFront === 1 ? 0 : 10,
+              scale: mobileFront === 1 ? 1 : 0.92,
+              zIndex: mobileFront === 1 ? 20 : 10,
+            }}
+            transition={{ type: "spring", stiffness: 170, damping: 20 }}
+            className="absolute left-1/2 top-0 -translate-x-1/2 w-32 bg-[#F6F3EC] p-1.5 pb-4 shadow-2xl border border-[#DFD7C8]/70"
+          >
+            <div className="aspect-[3/4] overflow-hidden">
+              <img
+                src="/images/prewedding-11.jpg"
+                alt="Benjamin e Kimberly na cabana"
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </motion.div>
+        </motion.div>
 
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.4 }}
-          className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4"
+          transition={{ duration: 0.9, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4"
         >
           <a
             href="#convite"
@@ -181,12 +261,12 @@ export default function Hero3D() {
             Confirmar Presença
           </a>
         </motion.div>
-      </div>
+      </motion.div>
 
       {/* Bottom Countdown Bar */}
-      <div className="relative z-20 border-t border-[#F6F3EC]/15 bg-[#141A16]/55 backdrop-blur-sm">
-        <div className="max-w-6xl mx-auto px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="grid grid-cols-4 gap-6 sm:gap-10 text-center md:text-left">
+      <div className="relative z-20 border-t border-[#F6F3EC]/15 bg-[#141A16]/60 backdrop-blur-md">
+        <div className="max-w-6xl mx-auto px-6 py-5 sm:py-6 flex flex-col md:flex-row items-center justify-between gap-5">
+          <div className="grid grid-cols-4 gap-5 sm:gap-10 text-center md:text-left w-full md:w-auto">
             {[
               { value: timeLeft.days, label: "Dias" },
               { value: timeLeft.hours, label: "Horas" },
@@ -197,7 +277,7 @@ export default function Hero3D() {
                 <div className="font-serif text-2xl sm:text-3xl font-light text-[#F6F3EC] tabular-nums">
                   {String(unit.value).padStart(2, "0")}
                 </div>
-                <div className="font-mono text-[9px] uppercase tracking-[0.24em] text-[#C4A47C] mt-1">
+                <div className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#C4A47C] mt-1">
                   {unit.label}
                 </div>
               </div>
@@ -205,10 +285,10 @@ export default function Hero3D() {
           </div>
 
           <a
-            href="#convite"
+            href="#uniao"
             className="hidden md:flex items-center gap-3 text-[10px] font-mono uppercase tracking-[0.26em] text-[#D9CEBC] hover:text-white transition-colors"
           >
-            <span>Explorar Experiência</span>
+            <span>Deslize para Explorar</span>
             <ArrowDown className="w-3.5 h-3.5 animate-bounce" />
           </a>
         </div>
