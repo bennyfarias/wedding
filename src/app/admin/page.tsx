@@ -369,9 +369,15 @@ export default function AdminPage() {
   const listDeclined = guests.filter((g) => g.status === "recusado").length;
   const listPending = guests.filter((g) => g.status === "pendente").length;
   const listLikelyNo = guests.filter((g) => g.likelihood === "nao").length;
+  const guestById = new Map(guests.map((g) => [g.id, g]));
   const totalConfirmedPeople = rsvps
-    .filter((r) => r.attending)
-    .reduce((sum, r) => sum + r.guestsCount, 0);
+    .filter((r) => {
+      if (r.guestId && guestById.has(r.guestId)) {
+        return guestById.get(r.guestId)?.status === "confirmado";
+      }
+      return r.attending;
+    })
+    .reduce((sum, r) => sum + Math.max(1, r.guestsCount), 0);
 
   const allGroups = Array.from(new Set(guests.map((g) => g.group)));
 
@@ -717,33 +723,41 @@ export default function AdminPage() {
               </div>
             ) : (
               <div className="space-y-4">
-                {filteredRsvps.map((r) => (
-                  <div
-                    key={r.id}
-                    className="bg-[#FFFEFA] border border-[#E8DFBE] p-6 flex flex-col md:flex-row md:items-start justify-between gap-4"
-                  >
-                    <div className="space-y-2">
-                      <div className="flex flex-wrap items-center gap-3">
-                        <h3 className="font-serif text-2xl text-[#1D3224]">
-                          {r.name}
-                        </h3>
-                        {r.guestGroup && (
-                          <span className="px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.18em] bg-[#FDFBF2] border border-[#E8DFBE] text-[#6A635A]">
-                            {r.guestGroup}
+                {filteredRsvps.map((r) => {
+                  const linkedGuest = r.guestId
+                    ? guestById.get(r.guestId)
+                    : undefined;
+                  const displayGroup = linkedGuest?.group || r.guestGroup;
+                  const isAttending = linkedGuest
+                    ? linkedGuest.status === "confirmado"
+                    : r.attending;
+                  return (
+                    <div
+                      key={r.id}
+                      className="bg-[#FFFEFA] border border-[#E8DFBE] p-6 flex flex-col md:flex-row md:items-start justify-between gap-4"
+                    >
+                      <div className="space-y-2">
+                        <div className="flex flex-wrap items-center gap-3">
+                          <h3 className="font-serif text-2xl text-[#1D3224]">
+                            {linkedGuest?.name || r.name}
+                          </h3>
+                          {displayGroup && (
+                            <span className="px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.18em] bg-[#FDFBF2] border border-[#E8DFBE] text-[#6A635A]">
+                              {displayGroup}
+                            </span>
+                          )}
+                          <span
+                            className={`px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.2em] ${
+                              isAttending
+                                ? "bg-[#1D3224] text-[#FDFBF2]"
+                                : "bg-[#F7F1DA] text-[#8A5A44]"
+                            }`}
+                          >
+                            {isAttending
+                              ? `Confirmado (${Math.max(1, r.guestsCount)})`
+                              : "Não comparecerá"}
                           </span>
-                        )}
-                        <span
-                          className={`px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.2em] ${
-                            r.attending
-                              ? "bg-[#1D3224] text-[#FDFBF2]"
-                              : "bg-[#F7F1DA] text-[#8A5A44]"
-                          }`}
-                        >
-                          {r.attending
-                            ? `Confirmado (${r.guestsCount})`
-                            : "Não comparecerá"}
-                        </span>
-                      </div>
+                        </div>
 
                       <div className="flex flex-wrap gap-x-6 gap-y-1 text-xs text-[#6A635A]">
                         {r.email && <span>E-mail: {r.email}</span>}
@@ -761,21 +775,22 @@ export default function AdminPage() {
                       )}
                     </div>
 
-                    <div className="flex md:flex-col items-end justify-between gap-3 shrink-0">
-                      <span className="font-mono text-[10px] text-[#9A7B16]">
-                        {new Date(r.createdAt).toLocaleDateString("pt-BR")}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => handleDelete(r.id, "rsvp")}
-                        className="p-2 text-[#8A5A44] hover:bg-[#F7F1DA] transition-colors cursor-pointer"
-                        title="Remover"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
+                      <div className="flex md:flex-col items-end justify-between gap-3 shrink-0">
+                        <span className="font-mono text-[10px] text-[#9A7B16]">
+                          {new Date(r.createdAt).toLocaleDateString("pt-BR")}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => handleDelete(r.id, "rsvp")}
+                          className="p-2 text-[#8A5A44] hover:bg-[#F7F1DA] transition-colors cursor-pointer"
+                          title="Remover"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             )}
           </div>

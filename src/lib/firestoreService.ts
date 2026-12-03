@@ -1,6 +1,7 @@
 import {
   collection,
   doc,
+  getDoc,
   getDocs,
   setDoc,
   addDoc,
@@ -77,10 +78,17 @@ export async function fetchAllGuests(): Promise<InvitedGuest[]> {
 
 export async function seedOfficialGuestsToFirestore(): Promise<number> {
   const existing = await getDocs(collection(firestore, "guests"));
-  const existingMap = new Map<string, InvitedGuest>();
+  const existingById = new Map<string, InvitedGuest>();
+  const existingByNameAndGroup = new Map<string, InvitedGuest>();
+
   for (const d of existing.docs) {
     const data = d.data() as Omit<InvitedGuest, "id">;
-    existingMap.set(normalize(data.name), { id: d.id, ...data });
+    const entry: InvitedGuest = { id: d.id, ...data };
+    existingById.set(d.id, entry);
+    existingByNameAndGroup.set(
+      `${normalize(data.name)}|${normalize(data.group)}`,
+      entry
+    );
   }
 
   const batch = writeBatch(firestore);
@@ -94,7 +102,18 @@ export async function seedOfficialGuestsToFirestore(): Promise<number> {
   }
 
   for (const guest of INITIAL_GUEST_LIST) {
-    const prev = existingMap.get(normalize(guest.name));
+    // Match by stable ID first (only if same name & group), then fallback to exact name+group
+    // so homonyms in different categories (e.g. Jamille Testemunha vs Jamille Família) never collide.
+    const byId = existingById.get(guest.id);
+    const prev =
+      byId &&
+      normalize(byId.name) === normalize(guest.name) &&
+      normalize(byId.group) === normalize(guest.group)
+        ? byId
+        : existingByNameAndGroup.get(
+            `${normalize(guest.name)}|${normalize(guest.group)}`
+          );
+
     const ref = doc(firestore, "guests", guest.id);
     batch.set(ref, {
       name: guest.name,
@@ -149,6 +168,11 @@ export async function updateGuestStatusFirebase(
 }
 
 // ---------- RSVP ----------
+export interface SubmitRsvpResult extends RsvpEntry {
+  alreadyRegistered: boolean;
+  statusUpdated: boolean;
+}
+
 export async function submitRsvpFirebase(payload: {
   guestId?: string;
   guestGroup?: string;
@@ -160,27 +184,46 @@ export async function submitRsvpFirebase(payload: {
   companions: string;
   dietary: string;
   message: string;
-}): Promise<RsvpEntry> {
+}): Promise<SubmitRsvpResult> {
   const createdAt = new Date().toISOString();
 
-  let matchedGuestId = payload.guestId;
-  let matchedGroup = payload.guestGroup;
+  // Resolve the exact official guest record from Firestore to guarantee
+  // canonical name, accurate category, and zero duplicate/unmatched records.
+  let officialGuest: InvitedGuest | null = null;
 
-  if (!matchedGuestId) {
-    const all = await fetchAllGuests();
-    const match = all.find(
-      (g) => normalize(g.name) === normalize(payload.name)
-    );
-    if (match) {
-      matchedGuestId = match.id;
-      matchedGroup = match.group;
+  if (payload.guestId) {
+    const snap = await getDoc(doc(firestore, "guests", payload.guestId));
+    if (snap.exists()) {
+      officialGuest = {
+        id: snap.id,
+        ...(snap.data() as Omit<InvitedGuest, "id">),
+      };
     }
   }
 
+  if (!officialGuest) {
+    const all = await fetchAllGuests();
+    const matches = all.filter(
+      (g) => normalize(g.name) === normalize(payload.name)
+    );
+    if (matches.length === 1) {
+      officialGuest = matches[0];
+    } else if (matches.length > 1) {
+      throw new Error("AMBIGUOUS_GUEST");
+    } else {
+      throw new Error("GUEST_NOT_FOUND");
+    }
+  }
+
+  const nextStatus: "confirmado" | "recusado" = payload.attending
+    ? "confirmado"
+    : "recusado";
+  const alreadySameStatus = officialGuest.status === nextStatus;
+
   const docData = {
-    guestId: matchedGuestId || "",
-    guestGroup: matchedGroup || "",
-    name: payload.name.trim(),
+    guestId: officialGuest.id,
+    guestGroup: officialGuest.group,
+    name: officialGuest.name,
     email: payload.email.trim(),
     phone: payload.phone.trim(),
     attending: payload.attending,
@@ -193,24 +236,43 @@ export async function submitRsvpFirebase(payload: {
     createdAt,
   };
 
-  const createdRef = await addDoc(collection(firestore, "rsvps"), docData);
+  // If the guest already registered this exact same response, do NOT create a duplicate
+  if (alreadySameStatus) {
+    return {
+      id: officialGuest.id,
+      ...docData,
+      alreadyRegistered: true,
+      statusUpdated: false,
+    };
+  }
 
-  if (matchedGuestId) {
-    await updateGuestStatusFirebase(
-      matchedGuestId,
-      payload.attending ? "confirmado" : "recusado"
-    );
+  // Always update the official guest status first (allowed by Firestore rules)
+  await updateGuestStatusFirebase(officialGuest.id, nextStatus);
+
+  // Use deterministic doc ID (= officialGuest.id) so the same guest can NEVER create
+  // duplicate entries in `rsvps`. If the doc already exists (status change) and rules
+  // restrict public updates on `rsvps`, ignore gracefully since `guests/{id}` is updated.
+  const rsvpRef = doc(firestore, "rsvps", officialGuest.id);
+  try {
+    await setDoc(rsvpRef, docData);
+  } catch {
+    if (officialGuest.status === "pendente") {
+      // Fallback only on first-time confirmation if deterministic setDoc is blocked
+      await addDoc(collection(firestore, "rsvps"), docData);
+    }
   }
 
   fetch("/api/notify-rsvp", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ id: createdRef.id, ...docData }),
+    body: JSON.stringify({ id: officialGuest.id, ...docData }),
   }).catch(() => {});
 
   return {
-    id: createdRef.id,
+    id: officialGuest.id,
     ...docData,
+    alreadyRegistered: false,
+    statusUpdated: officialGuest.status !== "pendente",
   };
 }
 
@@ -220,10 +282,24 @@ export async function fetchAllRsvpsFirebase(): Promise<RsvpEntry[]> {
     orderBy("createdAt", "desc")
   );
   const snap = await getDocs(q);
-  return snap.docs.map((d) => ({
-    id: d.id,
-    ...(d.data() as Omit<RsvpEntry, "id">),
-  }));
+  const seenGuestIds = new Set<string>();
+  const deduped: RsvpEntry[] = [];
+
+  for (const d of snap.docs) {
+    const entry: RsvpEntry = {
+      id: d.id,
+      ...(d.data() as Omit<RsvpEntry, "id">),
+    };
+    const dedupeKey = entry.guestId
+      ? `id:${entry.guestId}`
+      : `name:${normalize(entry.name)}`;
+    if (!seenGuestIds.has(dedupeKey)) {
+      seenGuestIds.add(dedupeKey);
+      deduped.push(entry);
+    }
+  }
+
+  return deduped;
 }
 
 export async function deleteRsvpFirebase(id: string): Promise<void> {

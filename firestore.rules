@@ -26,14 +26,18 @@ service cloud.firestore {
     }
 
     // Confirmações de presença (RSVP):
-    // - Convidados podem apenas criar registro com campos válidos
-    // - Somente os noivos (isAdmin) podem ler, editar ou excluir
+    // - Convidados só podem gravar usando o próprio guestId da lista oficial (1 registro por convidado, sem duplicação)
+    // - Somente os noivos (isAdmin) podem ler ou excluir
     match /rsvps/{rsvpId} {
-      allow create: if request.resource.data.name is string
+      allow create, update: if isAdmin() || (
+        rsvpId == request.resource.data.guestId
+        && exists(/databases/$(database)/documents/guests/$(rsvpId))
+        && request.resource.data.name is string
         && request.resource.data.name.size() >= 2
         && request.resource.data.name.size() <= 120
-        && request.resource.data.attending is bool;
-      allow read, update, delete: if isAdmin();
+        && request.resource.data.attending is bool
+      );
+      allow read, delete: if isAdmin();
     }
 
     // Playlist colaborativa em tempo real:
