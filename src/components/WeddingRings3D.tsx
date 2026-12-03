@@ -18,11 +18,11 @@ interface Milestone {
 const MILESTONES: Milestone[] = [
   {
     id: "cerimonia",
-    time: "16h30",
+    time: "16h00",
     title: "A Cerimônia",
-    subtitle: "Chegada às 16h00 · Votos sob a luz dourada",
+    subtitle: "Votos sob a luz dourada",
     description:
-      "Recebemos vocês a partir das 16h00 ao ar livre, cercados pela natureza, para dar início à cerimônia às 16h30 com a troca de votos e das alianças que selam nossa nova caminhada.",
+      "Recebemos vocês ao ar livre, cercados pela natureza, para dar início à cerimônia às 16h00 com a troca de votos e das alianças que selam nossa nova caminhada.",
     targetRx: 0.38,
     targetRy: 0.55,
   },

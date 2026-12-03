@@ -174,18 +174,10 @@ export default function InteractiveEnvelope3D() {
                       </span>
                     </div>
 
-                    <div className="mt-6 space-y-4 text-sm">
-                      <div className="flex items-baseline justify-between gap-4 border-b border-[#2B4734]/80 pb-3">
+                    <div className="mt-6 space-y-5 text-sm">
+                      <div className="flex items-baseline justify-between gap-4 border-b border-[#2B4734]/80 pb-4">
                         <span className="font-mono text-[10px] text-[#F3D34A]">
                           16h00
-                        </span>
-                        <span className="flex-1 text-[#FDFBF2] text-xs sm:text-sm">
-                          Chegada e recepção dos convidados
-                        </span>
-                      </div>
-                      <div className="flex items-baseline justify-between gap-4 border-b border-[#2B4734]/80 pb-3">
-                        <span className="font-mono text-[10px] text-[#F3D34A]">
-                          16h30
                         </span>
                         <span className="flex-1 text-[#FDFBF2] text-xs sm:text-sm">
                           Cerimônia ao ar livre &amp; troca de alianças
