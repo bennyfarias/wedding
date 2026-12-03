@@ -112,7 +112,7 @@ export default function RsvpSection() {
             </div>
             <div className="pt-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-[#9A7B16]">
               <span>Prazo sugerido</span>
-              <span>Até 01.03.2027</span>
+              <span>Até 24.02.2027</span>
             </div>
           </div>
         </div>
