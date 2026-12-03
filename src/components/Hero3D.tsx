@@ -9,6 +9,7 @@ import {
   useTransform,
 } from "framer-motion";
 import { ArrowDown } from "lucide-react";
+import { LemonBranchIllustration, LemonIcon } from "./SicilianLemonArt";
 
 const WEDDING_DATE = new Date("2027-04-10T16:00:00-03:00").getTime();
 
@@ -81,7 +82,7 @@ export default function Hero3D() {
       id="topo"
       ref={sectionRef}
       onMouseMove={handleMouseMove}
-      className="relative min-h-[100svh] w-full overflow-hidden bg-[#141A16] text-[#F6F3EC] flex flex-col justify-between perspective-1600"
+      className="relative min-h-[100svh] w-full overflow-hidden bg-[#15241A] text-[#FDFBF2] flex flex-col justify-between perspective-1600"
     >
       {/* Background Editorial Photo with scroll + mouse 3D parallax */}
       <motion.div
@@ -93,11 +94,21 @@ export default function Hero3D() {
           alt="Benjamin e Kimberly ao entardecer"
           className="w-full h-full object-cover object-center opacity-55"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#141A16]/75 via-[#141A16]/35 to-[#18201B]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#15241A]/75 via-[#18291E]/35 to-[#15241A]" />
+        {/* Warm sunlit Sicilian lemon radial glow */}
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_28%,rgba(243,211,74,0.14)_0%,transparent_58%)]" />
       </motion.div>
 
       {/* Film grain overlay */}
       <div className="film-grain pointer-events-none absolute inset-0 z-10" />
+
+      {/* Subtle Sicilian Lemon Botanical Accents framing top corners */}
+      <div className="pointer-events-none absolute -top-4 -left-10 z-10 opacity-30 hidden lg:block">
+        <LemonBranchIllustration className="w-56 h-auto" />
+      </div>
+      <div className="pointer-events-none absolute -top-4 -right-10 z-10 opacity-30 hidden lg:block">
+        <LemonBranchIllustration className="w-56 h-auto" flip />
+      </div>
 
       {/* Floating 3D Polaroid / Editorial Plates on Desktop */}
       <motion.div
@@ -109,20 +120,22 @@ export default function Hero3D() {
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1.15, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-        className="hidden xl:block absolute left-10 top-1/2 -translate-y-1/2 z-20 w-56 bg-[#F6F3EC] p-2.5 pb-7 shadow-2xl border border-[#DFD7C8]/60 preserve-3d"
+        className="hidden xl:block absolute left-10 top-1/2 -translate-y-1/2 z-20 w-56 bg-[#FDFBF2] p-2.5 pb-7 shadow-2xl border border-[#F3D34A]/50 preserve-3d"
       >
-        <div className="aspect-[3/4] overflow-hidden bg-[#1C2621]">
+        <div className="aspect-[3/4] overflow-hidden bg-[#1D3224]">
           <img
             src="/images/prewedding-04.jpg"
             alt="Benjamin e Kimberly no lago"
             className="w-full h-full object-cover"
           />
         </div>
-        <div className="mt-3 flex items-center justify-between text-[#3D3833]">
+        <div className="mt-3 flex items-center justify-between text-[#2B372B]">
           <span className="font-mono text-[9px] tracking-[0.2em] uppercase">
             LAGO — 04
           </span>
-          <span className="font-serif italic text-xs">Outono</span>
+          <span className="font-serif italic text-xs text-[#9A7B16]">
+            Outono
+          </span>
         </div>
       </motion.div>
 
@@ -135,20 +148,22 @@ export default function Hero3D() {
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1.15, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-        className="hidden xl:block absolute right-10 top-[54%] -translate-y-1/2 z-20 w-56 bg-[#F6F3EC] p-2.5 pb-7 shadow-2xl border border-[#DFD7C8]/60 preserve-3d"
+        className="hidden xl:block absolute right-10 top-[54%] -translate-y-1/2 z-20 w-56 bg-[#FDFBF2] p-2.5 pb-7 shadow-2xl border border-[#F3D34A]/50 preserve-3d"
       >
-        <div className="aspect-[3/4] overflow-hidden bg-[#1C2621]">
+        <div className="aspect-[3/4] overflow-hidden bg-[#1D3224]">
           <img
             src="/images/prewedding-11.jpg"
             alt="Benjamin e Kimberly na cabana"
             className="w-full h-full object-cover"
           />
         </div>
-        <div className="mt-3 flex items-center justify-between text-[#3D3833]">
+        <div className="mt-3 flex items-center justify-between text-[#2B372B]">
           <span className="font-mono text-[9px] tracking-[0.2em] uppercase">
             CABANA 01
           </span>
-          <span className="font-serif italic text-xs">Save the Date</span>
+          <span className="font-serif italic text-xs text-[#9A7B16]">
+            Save the Date
+          </span>
         </div>
       </motion.div>
 
@@ -160,23 +175,26 @@ export default function Hero3D() {
         style={{ y: scrollContentY, opacity: scrollContentOpacity }}
         className="relative z-20 max-w-4xl mx-auto px-6 text-center my-auto py-8 sm:py-12"
       >
-        <motion.p
+        <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-          className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.32em] text-[#D9CEBC] mb-5"
+          className="inline-flex items-center justify-center gap-2.5 px-4 py-1.5 rounded-full bg-[#15241A]/55 border border-[#F3D34A]/35 backdrop-blur-sm mb-6"
         >
-          Save The Date — 10 de Abril de 2027
-        </motion.p>
+          <LemonIcon className="w-4 h-4 shrink-0" />
+          <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-[#FBF3C9]">
+            Save The Date — 10 de Abril de 2027
+          </p>
+        </motion.div>
 
         <motion.h1
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="font-serif text-5xl sm:text-7xl md:text-8xl lg:text-[96px] font-light leading-[0.95] tracking-tight text-[#F6F3EC]"
+          className="font-serif text-5xl sm:text-7xl md:text-8xl lg:text-[96px] font-light leading-[0.95] tracking-tight text-[#FDFBF2]"
         >
           Benjamin
-          <span className="block sm:inline font-serif italic font-light text-[#C4A47C] mx-4">
+          <span className="block sm:inline font-serif italic font-light text-[#F3D34A] mx-4">
             &amp;
           </span>
           Kimberly
@@ -186,7 +204,7 @@ export default function Hero3D() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-6 sm:mt-8 max-w-xl mx-auto text-sm sm:text-base font-light text-[#EFE9DC]/85 leading-relaxed"
+          className="mt-6 sm:mt-8 max-w-xl mx-auto text-sm sm:text-base font-light text-[#F7F1DA]/90 leading-relaxed"
         >
           Celebrando o começo da nossa vida juntos. Deslize suavemente para
           girar nossas alianças em 3D, abrir o convite e confirmar sua presença.
@@ -210,7 +228,7 @@ export default function Hero3D() {
               zIndex: mobileFront === 0 ? 20 : 10,
             }}
             transition={{ type: "spring", stiffness: 170, damping: 20 }}
-            className="absolute left-1/2 top-0 -translate-x-1/2 w-32 bg-[#F6F3EC] p-1.5 pb-4 shadow-2xl border border-[#DFD7C8]/70"
+            className="absolute left-1/2 top-0 -translate-x-1/2 w-32 bg-[#FDFBF2] p-1.5 pb-4 shadow-2xl border border-[#F3D34A]/60"
           >
             <div className="aspect-[3/4] overflow-hidden">
               <img
@@ -230,7 +248,7 @@ export default function Hero3D() {
               zIndex: mobileFront === 1 ? 20 : 10,
             }}
             transition={{ type: "spring", stiffness: 170, damping: 20 }}
-            className="absolute left-1/2 top-0 -translate-x-1/2 w-32 bg-[#F6F3EC] p-1.5 pb-4 shadow-2xl border border-[#DFD7C8]/70"
+            className="absolute left-1/2 top-0 -translate-x-1/2 w-32 bg-[#FDFBF2] p-1.5 pb-4 shadow-2xl border border-[#F3D34A]/60"
           >
             <div className="aspect-[3/4] overflow-hidden">
               <img
@@ -250,13 +268,13 @@ export default function Hero3D() {
         >
           <a
             href="#convite"
-            className="w-full sm:w-auto px-8 py-4 bg-[#F6F3EC] text-[#1C2621] text-[11px] uppercase tracking-[0.24em] font-medium hover:bg-[#D9CEBC] transition-colors"
+            className="w-full sm:w-auto px-8 py-4 bg-[#F3D34A] text-[#1D3224] text-[11px] uppercase tracking-[0.24em] font-semibold hover:bg-[#FCE373] transition-colors"
           >
             Abrir Convite 3D
           </a>
           <a
             href="#rsvp"
-            className="w-full sm:w-auto px-8 py-4 border border-[#F6F3EC]/50 text-[#F6F3EC] text-[11px] uppercase tracking-[0.24em] hover:bg-[#F6F3EC]/10 transition-colors"
+            className="w-full sm:w-auto px-8 py-4 border border-[#FDFBF2]/55 text-[#FDFBF2] text-[11px] uppercase tracking-[0.24em] hover:bg-[#FDFBF2]/10 hover:border-[#F3D34A] transition-colors"
           >
             Confirmar Presença
           </a>
@@ -264,7 +282,7 @@ export default function Hero3D() {
       </motion.div>
 
       {/* Bottom Countdown Bar */}
-      <div className="relative z-20 border-t border-[#F6F3EC]/15 bg-[#141A16]/60 backdrop-blur-md">
+      <div className="relative z-20 border-t border-[#F3D34A]/20 bg-[#15241A]/70 backdrop-blur-md">
         <div className="max-w-6xl mx-auto px-6 py-5 sm:py-6 flex flex-col md:flex-row items-center justify-between gap-5">
           <div className="grid grid-cols-4 gap-5 sm:gap-10 text-center md:text-left w-full md:w-auto">
             {[
@@ -274,10 +292,10 @@ export default function Hero3D() {
               { value: timeLeft.seconds, label: "Segundos" },
             ].map((unit) => (
               <div key={unit.label}>
-                <div className="font-serif text-2xl sm:text-3xl font-light text-[#F6F3EC] tabular-nums">
+                <div className="font-serif text-2xl sm:text-3xl font-light text-[#FDFBF2] tabular-nums">
                   {String(unit.value).padStart(2, "0")}
                 </div>
-                <div className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#C4A47C] mt-1">
+                <div className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#F3D34A] mt-1">
                   {unit.label}
                 </div>
               </div>
@@ -286,10 +304,10 @@ export default function Hero3D() {
 
           <a
             href="#uniao"
-            className="hidden md:flex items-center gap-3 text-[10px] font-mono uppercase tracking-[0.26em] text-[#D9CEBC] hover:text-white transition-colors"
+            className="hidden md:flex items-center gap-3 text-[10px] font-mono uppercase tracking-[0.26em] text-[#FBF3C9] hover:text-[#F3D34A] transition-colors"
           >
             <span>Deslize para Explorar</span>
-            <ArrowDown className="w-3.5 h-3.5 animate-bounce" />
+            <ArrowDown className="w-3.5 h-3.5 animate-bounce text-[#F3D34A]" />
           </a>
         </div>
       </div>

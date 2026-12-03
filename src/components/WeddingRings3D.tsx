@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Hand, RotateCw } from "lucide-react";
+import { LemonBranchIllustration } from "./SicilianLemonArt";
 
 interface Milestone {
   id: string;
@@ -17,11 +18,11 @@ interface Milestone {
 const MILESTONES: Milestone[] = [
   {
     id: "cerimonia",
-    time: "16h00",
+    time: "16h30",
     title: "A Cerimônia",
-    subtitle: "Votos sob a luz dourada",
+    subtitle: "Chegada às 16h00 · Votos sob a luz dourada",
     description:
-      "Recebemos vocês ao ar livre, cercados pela natureza, para a troca de votos e das alianças que selam nossa nova caminhada.",
+      "Recebemos vocês a partir das 16h00 ao ar livre, cercados pela natureza, para dar início à cerimônia às 16h30 com a troca de votos e das alianças que selam nossa nova caminhada.",
     targetRx: 0.38,
     targetRy: 0.55,
   },
@@ -31,7 +32,7 @@ const MILESTONES: Milestone[] = [
     title: "Jantar & Pista",
     subtitle: "Celebração até o último acorde",
     description:
-      "Mesa posta em tons de linho e verde oliva, jantar afetivo e a trilha sonora escolhida com a ajuda de cada convidado.",
+      "Mesa posta em tons de linho, limão siciliano e folhas de oliveira, jantar afetivo e a trilha sonora escolhida com a ajuda de cada convidado.",
     targetRx: 0.28,
     targetRy: 2.35,
   },
@@ -224,7 +225,7 @@ export default function WeddingRings3D() {
       const scale = Math.min(width, height) * 0.255;
       const fov = 4.6;
 
-      // Soft warm radial studio glow behind the rings
+      // Soft warm Sicilian sunlit radial glow behind the rings
       const glow = ctx.createRadialGradient(
         cx,
         cy,
@@ -233,9 +234,9 @@ export default function WeddingRings3D() {
         cy,
         scale * 2.1
       );
-      glow.addColorStop(0, "rgba(196, 164, 124, 0.24)");
-      glow.addColorStop(0.55, "rgba(196, 164, 124, 0.06)");
-      glow.addColorStop(1, "rgba(28, 38, 33, 0)");
+      glow.addColorStop(0, "rgba(243, 211, 74, 0.25)");
+      glow.addColorStop(0.55, "rgba(232, 196, 58, 0.07)");
+      glow.addColorStop(1, "rgba(21, 36, 26, 0)");
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, width, height);
 
@@ -291,15 +292,15 @@ export default function WeddingRings3D() {
         let bCol: number;
 
         if (f.ringIndex === 0) {
-          // Warm champagne gold band
-          rCol = Math.min(255, Math.round(138 + diff * 86 + spec * 75));
-          gCol = Math.min(255, Math.round(108 + diff * 78 + spec * 72));
-          bCol = Math.min(255, Math.round(68 + diff * 54 + spec * 68));
+          // Sunlit Sicilian gold band
+          rCol = Math.min(255, Math.round(168 + diff * 78 + spec * 68));
+          gCol = Math.min(255, Math.round(138 + diff * 74 + spec * 66));
+          bCol = Math.min(255, Math.round(42 + diff * 46 + spec * 72));
         } else {
-          // Satin warm linen-champagne band
-          rCol = Math.min(255, Math.round(166 + diff * 68 + spec * 60));
-          gCol = Math.min(255, Math.round(152 + diff * 66 + spec * 60));
-          bCol = Math.min(255, Math.round(128 + diff * 62 + spec * 58));
+          // Satin warm lemon-ivory gold band
+          rCol = Math.min(255, Math.round(184 + diff * 62 + spec * 56));
+          gCol = Math.min(255, Math.round(170 + diff * 62 + spec * 56));
+          bCol = Math.min(255, Math.round(118 + diff * 60 + spec * 58));
         }
 
         ctx.fillStyle = `rgb(${rCol},${gCol},${bCol})`;
@@ -320,7 +321,7 @@ export default function WeddingRings3D() {
         const sy = cy + my * scale * persp;
         const alpha = Math.max(0.12, Math.min(0.7, (mz + 2) / 3.8));
 
-        ctx.fillStyle = `rgba(217, 190, 148, ${alpha.toFixed(2)})`;
+        ctx.fillStyle = `rgba(243, 211, 74, ${alpha.toFixed(2)})`;
         ctx.beginPath();
         ctx.arc(sx, sy, m.size * persp, 0, Math.PI * 2);
         ctx.fill();
@@ -370,9 +371,14 @@ export default function WeddingRings3D() {
   return (
     <section
       id="uniao"
-      className="relative py-24 md:py-32 px-6 bg-[#18201B] text-[#F6F3EC] border-b border-[#2A362E] overflow-hidden"
+      className="relative py-24 md:py-32 px-6 bg-[#18291E] text-[#FDFBF2] border-b border-[#2B4734] overflow-hidden"
     >
-      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-16 items-center">
+      {/* Subtle Sicilian lemon sprig accent */}
+      <div className="pointer-events-none absolute -bottom-6 -right-8 opacity-25 hidden md:block">
+        <LemonBranchIllustration className="w-60 h-auto" flip />
+      </div>
+
+      <div className="relative z-10 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-16 items-center">
         {/* Interactive 3D Rings Stage */}
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
@@ -381,7 +387,7 @@ export default function WeddingRings3D() {
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
           className="relative flex flex-col items-center"
         >
-          <div className="relative w-full max-w-[440px] aspect-square flex items-center justify-center rounded-full border border-[#C4A47C]/15 bg-[radial-gradient(circle_at_center,rgba(45,59,50,0.45)_0%,rgba(20,26,22,0)_72%)]">
+          <div className="relative w-full max-w-[440px] aspect-square flex items-center justify-center rounded-full border border-[#F3D34A]/20 bg-[radial-gradient(circle_at_center,rgba(43,71,52,0.52)_0%,rgba(21,36,26,0)_72%)]">
             <canvas
               ref={canvasRef}
               onPointerDown={handlePointerDown}
@@ -394,15 +400,15 @@ export default function WeddingRings3D() {
 
             {/* Subtle Orbital Monogram Watermark */}
             <div className="pointer-events-none absolute bottom-5 inset-x-0 flex items-center justify-center">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#141A16]/75 backdrop-blur-sm border border-[#C4A47C]/25 font-mono text-[9px] uppercase tracking-[0.22em] text-[#D9CEBC]">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#15241A]/80 backdrop-blur-sm border border-[#F3D34A]/30 font-mono text-[9px] uppercase tracking-[0.22em] text-[#FBF3C9]">
                 {hasInteracted ? (
                   <>
-                    <RotateCw className="w-3 h-3 text-[#C4A47C]" />
+                    <RotateCw className="w-3 h-3 text-[#F3D34A]" />
                     Rotação 3D Livre
                   </>
                 ) : (
                   <>
-                    <Hand className="w-3 h-3 text-[#C4A47C]" />
+                    <Hand className="w-3 h-3 text-[#F3D34A]" />
                     Arraste para girar as alianças 3D
                   </>
                 )}
@@ -418,13 +424,13 @@ export default function WeddingRings3D() {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.9, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
         >
-          <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#C4A47C] mb-3">
+          <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#F3D34A] mb-3">
             Escultura 3D — 10 de Abril de 2027
           </p>
-          <h2 className="font-serif text-4xl sm:text-5xl font-light text-[#F6F3EC] leading-[1.08]">
+          <h2 className="font-serif text-4xl sm:text-5xl font-light text-[#FDFBF2] leading-[1.08]">
             Duas Vidas, Um Só Elo
           </h2>
-          <p className="mt-4 text-sm text-[#D9CEBC]/80 leading-relaxed">
+          <p className="mt-4 text-sm text-[#F7F1DA]/80 leading-relaxed">
             Gire as alianças com o dedo ou o mouse e navegue pelos momentos
             planejados para o nosso grande dia.
           </p>
@@ -440,13 +446,13 @@ export default function WeddingRings3D() {
                   onClick={() => selectMilestone(idx)}
                   className={`py-3 px-2.5 text-left border transition-all duration-300 cursor-pointer ${
                     active
-                      ? "bg-[#F6F3EC] text-[#181614] border-[#F6F3EC]"
-                      : "bg-[#141A16]/50 text-[#D9CEBC] border-[#2D3B32] hover:border-[#C4A47C]/60"
+                      ? "bg-[#F3D34A] text-[#1D3224] border-[#F3D34A]"
+                      : "bg-[#15241A]/55 text-[#F7F1DA] border-[#2B4734] hover:border-[#F3D34A]/60"
                   }`}
                 >
                   <span
                     className={`block font-mono text-[10px] tracking-[0.2em] ${
-                      active ? "text-[#8A7355]" : "text-[#C4A47C]"
+                      active ? "text-[#1D3224]/75" : "text-[#F3D34A]"
                     }`}
                   >
                     {item.time}
@@ -464,12 +470,12 @@ export default function WeddingRings3D() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-6 p-6 sm:p-7 bg-[#141A16]/75 border border-[#2D3B32] border-l-2 border-l-[#C4A47C]"
+            className="mt-6 p-6 sm:p-7 bg-[#15241A]/75 border border-[#2B4734] border-l-2 border-l-[#F3D34A]"
           >
-            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#C4A47C]">
+            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#F3D34A]">
               {current.time} — {current.subtitle}
             </p>
-            <p className="mt-3 text-sm text-[#EFE9DC]/85 leading-relaxed">
+            <p className="mt-3 text-sm text-[#FDFBF2]/85 leading-relaxed">
               {current.description}
             </p>
           </motion.div>

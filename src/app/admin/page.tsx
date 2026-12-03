@@ -274,8 +274,8 @@ export default function AdminPage() {
 
   if (!authReady) {
     return (
-      <main className="min-h-screen bg-[#141A16] text-[#F6F3EC] flex items-center justify-center p-6">
-        <p className="font-mono text-xs uppercase tracking-[0.28em] text-[#C4A47C]">
+      <main className="min-h-screen bg-[#15241A] text-[#FDFBF2] flex items-center justify-center p-6">
+        <p className="font-mono text-xs uppercase tracking-[0.28em] text-[#F3D34A]">
           Conectando ao Firebase...
         </p>
       </main>
@@ -284,16 +284,16 @@ export default function AdminPage() {
 
   if (!user) {
     return (
-      <main className="min-h-screen bg-[#141A16] text-[#F6F3EC] flex items-center justify-center p-6">
-        <div className="w-full max-w-md bg-[#1C2621] border border-[#2D3B32] p-8 sm:p-10">
+      <main className="min-h-screen bg-[#15241A] text-[#FDFBF2] flex items-center justify-center p-6">
+        <div className="w-full max-w-md bg-[#1D3224] border border-[#2B4734] p-8 sm:p-10">
           <div className="flex items-center justify-between mb-8">
             <span className="font-serif text-2xl tracking-[0.16em]">
-              B <span className="italic text-[#C4A47C]">&amp;</span> K
+              B <span className="italic text-[#F3D34A]">&amp;</span> K
             </span>
-            <Lock className="w-4 h-4 text-[#C4A47C]" />
+            <Lock className="w-4 h-4 text-[#F3D34A]" />
           </div>
 
-          <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#C4A47C]">
+          <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#F3D34A]">
             Firebase Authentication
           </p>
           <h1 className="font-serif text-3xl font-light mt-2">
@@ -311,7 +311,7 @@ export default function AdminPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="E-mail autorizado dos noivos"
-              className="w-full px-4 py-3.5 bg-[#141A16] border border-[#2D3B32] text-sm text-[#F6F3EC] focus:outline-none focus:border-[#C4A47C]"
+              className="w-full px-4 py-3.5 bg-[#15241A] border border-[#2B4734] text-sm text-[#FDFBF2] focus:outline-none focus:border-[#F3D34A]"
             />
             <input
               type="password"
@@ -320,7 +320,7 @@ export default function AdminPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Senha"
-              className="w-full px-4 py-3.5 bg-[#141A16] border border-[#2D3B32] text-sm text-[#F6F3EC] focus:outline-none focus:border-[#C4A47C]"
+              className="w-full px-4 py-3.5 bg-[#15241A] border border-[#2B4734] text-sm text-[#FDFBF2] focus:outline-none focus:border-[#F3D34A]"
             />
             {authError && (
               <p className="text-xs text-[#E5988B] leading-relaxed">
@@ -330,32 +330,32 @@ export default function AdminPage() {
             <button
               type="submit"
               disabled={authLoading}
-              className="w-full py-3.5 bg-[#C4A47C] text-[#141A16] font-mono text-[10px] uppercase tracking-[0.24em] font-medium hover:bg-[#D9CEBC] transition-colors cursor-pointer disabled:opacity-50"
+              className="w-full py-3.5 bg-[#F3D34A] text-[#15241A] font-mono text-[10px] uppercase tracking-[0.24em] font-medium hover:bg-[#E2D6A7] transition-colors cursor-pointer disabled:opacity-50"
             >
               {authLoading ? "Autenticando..." : "Entrar no Painel"}
             </button>
           </form>
 
           <div className="my-5 flex items-center gap-3">
-            <div className="h-px flex-1 bg-[#2D3B32]" />
+            <div className="h-px flex-1 bg-[#2B4734]" />
             <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#6A635A]">
               ou
             </span>
-            <div className="h-px flex-1 bg-[#2D3B32]" />
+            <div className="h-px flex-1 bg-[#2B4734]" />
           </div>
 
           <button
             type="button"
             onClick={handleGoogleSignIn}
             disabled={authLoading}
-            className="w-full py-3 border border-[#2D3B32] text-[#F6F3EC] font-mono text-[10px] uppercase tracking-[0.22em] hover:border-[#C4A47C] transition-colors cursor-pointer"
+            className="w-full py-3 border border-[#2B4734] text-[#FDFBF2] font-mono text-[10px] uppercase tracking-[0.22em] hover:border-[#F3D34A] transition-colors cursor-pointer"
           >
             Entrar com Google
           </button>
 
           <Link
             href="/"
-            className="mt-6 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#A39B8F] hover:text-[#F6F3EC]"
+            className="mt-6 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#A39B8F] hover:text-[#FDFBF2]"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Voltar ao Site
@@ -412,11 +412,11 @@ export default function AdminPage() {
   });
 
   return (
-    <main className="min-h-screen bg-[#F6F3EC] text-[#181614] pb-20">
-      <header className="bg-[#1C2621] text-[#F6F3EC] border-b border-[#2D3B32] px-6 py-6">
+    <main className="min-h-screen bg-[#FDFBF2] text-[#181614] pb-20">
+      <header className="bg-[#1D3224] text-[#FDFBF2] border-b border-[#2B4734] px-6 py-6">
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#C4A47C]">
+            <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#F3D34A]">
               Painel Firebase — {user.email}
             </p>
             <h1 className="font-serif text-3xl font-light mt-1">
@@ -427,7 +427,7 @@ export default function AdminPage() {
             <button
               type="button"
               onClick={handleSyncOfficialList}
-              className="inline-flex items-center gap-2 px-3.5 py-2.5 border border-[#C4A47C]/50 text-[#C4A47C] font-mono text-[10px] uppercase tracking-[0.18em] hover:bg-[#C4A47C] hover:text-[#141A16] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-3.5 py-2.5 border border-[#F3D34A]/50 text-[#F3D34A] font-mono text-[10px] uppercase tracking-[0.18em] hover:bg-[#F3D34A] hover:text-[#15241A] transition-colors cursor-pointer"
             >
               <CloudUpload className="w-3.5 h-3.5" />
               Sincronizar Lista (123)
@@ -436,7 +436,7 @@ export default function AdminPage() {
               type="button"
               onClick={loadAllData}
               disabled={dataLoading}
-              className="inline-flex items-center gap-2 px-3.5 py-2.5 border border-[#2D3B32] font-mono text-[10px] uppercase tracking-[0.18em] hover:border-[#C4A47C] cursor-pointer"
+              className="inline-flex items-center gap-2 px-3.5 py-2.5 border border-[#2B4734] font-mono text-[10px] uppercase tracking-[0.18em] hover:border-[#F3D34A] cursor-pointer"
             >
               <RefreshCw
                 className={`w-3.5 h-3.5 ${dataLoading ? "animate-spin" : ""}`}
@@ -446,14 +446,14 @@ export default function AdminPage() {
             <button
               type="button"
               onClick={exportGuestsCsv}
-              className="inline-flex items-center gap-2 px-3.5 py-2.5 bg-[#C4A47C] text-[#141A16] font-mono text-[10px] uppercase tracking-[0.18em] font-medium hover:bg-[#D9CEBC] cursor-pointer"
+              className="inline-flex items-center gap-2 px-3.5 py-2.5 bg-[#F3D34A] text-[#15241A] font-mono text-[10px] uppercase tracking-[0.18em] font-medium hover:bg-[#E2D6A7] cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               CSV
             </button>
             <Link
               href="/"
-              className="inline-flex items-center gap-2 px-3.5 py-2.5 border border-[#2D3B32] font-mono text-[10px] uppercase tracking-[0.18em] hover:border-[#C4A47C]"
+              className="inline-flex items-center gap-2 px-3.5 py-2.5 border border-[#2B4734] font-mono text-[10px] uppercase tracking-[0.18em] hover:border-[#F3D34A]"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               Site
@@ -461,7 +461,7 @@ export default function AdminPage() {
             <button
               type="button"
               onClick={handleSignOut}
-              className="inline-flex items-center gap-2 px-3.5 py-2.5 border border-[#2D3B32] text-[#E5988B] font-mono text-[10px] uppercase tracking-[0.18em] hover:border-[#E5988B] cursor-pointer"
+              className="inline-flex items-center gap-2 px-3.5 py-2.5 border border-[#2B4734] text-[#E5988B] font-mono text-[10px] uppercase tracking-[0.18em] hover:border-[#E5988B] cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" />
               Sair
@@ -472,7 +472,7 @@ export default function AdminPage() {
 
       <div className="max-w-7xl mx-auto px-6 mt-8">
         {syncMessage && (
-          <div className="mb-6 px-5 py-3.5 bg-[#1C2621] text-[#F6F3EC] font-mono text-xs border-l-2 border-[#C4A47C]">
+          <div className="mb-6 px-5 py-3.5 bg-[#1D3224] text-[#FDFBF2] font-mono text-xs border-l-2 border-[#F3D34A]">
             {syncMessage}
           </div>
         )}
@@ -484,14 +484,14 @@ export default function AdminPage() {
 
         {/* KPI Cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
-          <div className="bg-[#FCFBF8] border border-[#DFD7C8] p-6">
-            <div className="flex items-center justify-between text-[#8A7355]">
+          <div className="bg-[#FFFEFA] border border-[#E8DFBE] p-6">
+            <div className="flex items-center justify-between text-[#9A7B16]">
               <span className="font-mono text-[10px] uppercase tracking-[0.2em]">
                 Lista Oficial
               </span>
               <Users className="w-4 h-4" />
             </div>
-            <p className="font-serif text-4xl text-[#1C2621] mt-3">
+            <p className="font-serif text-4xl text-[#1D3224] mt-3">
               {guests.length}
             </p>
             <p className="text-xs text-[#6A635A] mt-1">
@@ -499,14 +499,14 @@ export default function AdminPage() {
             </p>
           </div>
 
-          <div className="bg-[#FCFBF8] border border-[#DFD7C8] p-6">
-            <div className="flex items-center justify-between text-[#2D3B32]">
+          <div className="bg-[#FFFEFA] border border-[#E8DFBE] p-6">
+            <div className="flex items-center justify-between text-[#2B4734]">
               <span className="font-mono text-[10px] uppercase tracking-[0.2em]">
                 Confirmados
               </span>
               <CheckCircle2 className="w-4 h-4" />
             </div>
-            <p className="font-serif text-4xl text-[#1C2621] mt-3">
+            <p className="font-serif text-4xl text-[#1D3224] mt-3">
               {listConfirmed}
             </p>
             <p className="text-xs text-[#6A635A] mt-1">
@@ -514,27 +514,27 @@ export default function AdminPage() {
             </p>
           </div>
 
-          <div className="bg-[#FCFBF8] border border-[#DFD7C8] p-6">
-            <div className="flex items-center justify-between text-[#9C7E54]">
+          <div className="bg-[#FFFEFA] border border-[#E8DFBE] p-6">
+            <div className="flex items-center justify-between text-[#B8931E]">
               <span className="font-mono text-[10px] uppercase tracking-[0.2em]">
                 Pendentes
               </span>
               <Clock className="w-4 h-4" />
             </div>
-            <p className="font-serif text-4xl text-[#1C2621] mt-3">
+            <p className="font-serif text-4xl text-[#1D3224] mt-3">
               {listPending}
             </p>
             <p className="text-xs text-[#6A635A] mt-1">aguardando resposta</p>
           </div>
 
-          <div className="bg-[#FCFBF8] border border-[#DFD7C8] p-6">
+          <div className="bg-[#FFFEFA] border border-[#E8DFBE] p-6">
             <div className="flex items-center justify-between text-[#8A5A44]">
               <span className="font-mono text-[10px] uppercase tracking-[0.2em]">
                 Não Vão
               </span>
               <XCircle className="w-4 h-4" />
             </div>
-            <p className="font-serif text-4xl text-[#1C2621] mt-3">
+            <p className="font-serif text-4xl text-[#1D3224] mt-3">
               {listDeclined}
             </p>
             <p className="text-xs text-[#6A635A] mt-1">
@@ -544,7 +544,7 @@ export default function AdminPage() {
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex flex-wrap gap-2 border-b border-[#DFD7C8] mb-8">
+        <div className="flex flex-wrap gap-2 border-b border-[#E8DFBE] mb-8">
           {[
             { id: "guests", label: `Lista Oficial (${guests.length})` },
             { id: "rsvp", label: `Respostas & Recados (${rsvps.length})` },
@@ -558,8 +558,8 @@ export default function AdminPage() {
               onClick={() => setTab(t.id as typeof tab)}
               className={`px-4 py-3 font-mono text-[10px] uppercase tracking-[0.2em] border-b-2 transition-colors cursor-pointer ${
                 tab === t.id
-                  ? "border-[#1C2621] text-[#1C2621] font-medium"
-                  : "border-transparent text-[#6A635A] hover:text-[#1C2621]"
+                  ? "border-[#1D3224] text-[#1D3224] font-medium"
+                  : "border-transparent text-[#6A635A] hover:text-[#1D3224]"
               }`}
             >
               {t.label}
@@ -577,12 +577,12 @@ export default function AdminPage() {
                   value={guestSearch}
                   onChange={(e) => setGuestSearch(e.target.value)}
                   placeholder="Buscar convidado por nome..."
-                  className="w-full sm:max-w-xs px-4 py-2.5 bg-[#FCFBF8] border border-[#D9CEBC] text-sm focus:outline-none focus:border-[#1C2621]"
+                  className="w-full sm:max-w-xs px-4 py-2.5 bg-[#FFFEFA] border border-[#E2D6A7] text-sm focus:outline-none focus:border-[#1D3224]"
                 />
                 <select
                   value={guestGroupFilter}
                   onChange={(e) => setGuestGroupFilter(e.target.value)}
-                  className="px-4 py-2.5 bg-[#FCFBF8] border border-[#D9CEBC] text-sm focus:outline-none focus:border-[#1C2621]"
+                  className="px-4 py-2.5 bg-[#FFFEFA] border border-[#E2D6A7] text-sm focus:outline-none focus:border-[#1D3224]"
                 >
                   <option value="all">Todos os Grupos</option>
                   {allGroups.map((group) => (
@@ -609,8 +609,8 @@ export default function AdminPage() {
                     onClick={() => setGuestStatusFilter(s.k)}
                     className={`px-3 py-2 font-mono text-[10px] uppercase tracking-[0.16em] border cursor-pointer ${
                       guestStatusFilter === s.k
-                        ? "bg-[#1C2621] text-[#F6F3EC] border-[#1C2621]"
-                        : "bg-[#FCFBF8] text-[#6A635A] border-[#D9CEBC]"
+                        ? "bg-[#1D3224] text-[#FDFBF2] border-[#1D3224]"
+                        : "bg-[#FFFEFA] text-[#6A635A] border-[#E2D6A7]"
                     }`}
                   >
                     {s.l}
@@ -619,21 +619,21 @@ export default function AdminPage() {
               </div>
             </div>
 
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8A7355] mb-3">
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#9A7B16] mb-3">
               Exibindo {filteredGuests.length} de {guests.length} convidados
             </p>
 
-            <div className="bg-[#FCFBF8] border border-[#DFD7C8] divide-y divide-[#EFE9DC]">
+            <div className="bg-[#FFFEFA] border border-[#E8DFBE] divide-y divide-[#F7F1DA]">
               {filteredGuests.map((g) => (
                 <div
                   key={g.id}
                   className="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                 >
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="font-serif text-xl text-[#1C2621]">
+                    <span className="font-serif text-xl text-[#1D3224]">
                       {g.name}
                     </span>
-                    <span className="font-mono text-[9px] uppercase tracking-[0.18em] px-2 py-0.5 bg-[#F6F3EC] border border-[#DFD7C8] text-[#6A635A]">
+                    <span className="font-mono text-[9px] uppercase tracking-[0.18em] px-2 py-0.5 bg-[#FDFBF2] border border-[#E8DFBE] text-[#6A635A]">
                       {g.group}
                     </span>
                     {g.likelihood === "nao" && (
@@ -660,11 +660,11 @@ export default function AdminPage() {
                           className={`px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.16em] border transition-colors cursor-pointer ${
                             active
                               ? opt.key === "confirmado"
-                                ? "bg-[#1C2621] text-[#F6F3EC] border-[#1C2621]"
+                                ? "bg-[#1D3224] text-[#FDFBF2] border-[#1D3224]"
                                 : opt.key === "recusado"
-                                ? "bg-[#8A5A44] text-[#F6F3EC] border-[#8A5A44]"
-                                : "bg-[#C4A47C] text-[#141A16] border-[#C4A47C]"
-                              : "bg-transparent text-[#6A635A] border-[#DFD7C8] hover:border-[#1C2621]"
+                                ? "bg-[#8A5A44] text-[#FDFBF2] border-[#8A5A44]"
+                                : "bg-[#F3D34A] text-[#15241A] border-[#F3D34A]"
+                              : "bg-transparent text-[#6A635A] border-[#E8DFBE] hover:border-[#1D3224]"
                           }`}
                         >
                           {opt.label}
@@ -687,7 +687,7 @@ export default function AdminPage() {
                 value={rsvpSearch}
                 onChange={(e) => setRsvpSearch(e.target.value)}
                 placeholder="Buscar convidado, acompanhante ou recado..."
-                className="w-full sm:max-w-sm px-4 py-2.5 bg-[#FCFBF8] border border-[#D9CEBC] text-sm focus:outline-none focus:border-[#1C2621]"
+                className="w-full sm:max-w-sm px-4 py-2.5 bg-[#FFFEFA] border border-[#E2D6A7] text-sm focus:outline-none focus:border-[#1D3224]"
               />
               <div className="flex gap-2">
                 {(["all", "yes", "no"] as const).map((status) => (
@@ -697,8 +697,8 @@ export default function AdminPage() {
                     onClick={() => setRsvpFilterStatus(status)}
                     className={`px-4 py-2 font-mono text-[10px] uppercase tracking-[0.2em] border cursor-pointer ${
                       rsvpFilterStatus === status
-                        ? "bg-[#1C2621] text-[#F6F3EC] border-[#1C2621]"
-                        : "bg-[#FCFBF8] text-[#6A635A] border-[#D9CEBC]"
+                        ? "bg-[#1D3224] text-[#FDFBF2] border-[#1D3224]"
+                        : "bg-[#FFFEFA] text-[#6A635A] border-[#E2D6A7]"
                     }`}
                   >
                     {status === "all"
@@ -712,7 +712,7 @@ export default function AdminPage() {
             </div>
 
             {filteredRsvps.length === 0 ? (
-              <div className="bg-[#FCFBF8] border border-[#DFD7C8] p-12 text-center text-sm text-[#6A635A]">
+              <div className="bg-[#FFFEFA] border border-[#E8DFBE] p-12 text-center text-sm text-[#6A635A]">
                 Nenhuma resposta enviada pelo formulário ainda.
               </div>
             ) : (
@@ -720,23 +720,23 @@ export default function AdminPage() {
                 {filteredRsvps.map((r) => (
                   <div
                     key={r.id}
-                    className="bg-[#FCFBF8] border border-[#DFD7C8] p-6 flex flex-col md:flex-row md:items-start justify-between gap-4"
+                    className="bg-[#FFFEFA] border border-[#E8DFBE] p-6 flex flex-col md:flex-row md:items-start justify-between gap-4"
                   >
                     <div className="space-y-2">
                       <div className="flex flex-wrap items-center gap-3">
-                        <h3 className="font-serif text-2xl text-[#1C2621]">
+                        <h3 className="font-serif text-2xl text-[#1D3224]">
                           {r.name}
                         </h3>
                         {r.guestGroup && (
-                          <span className="px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.18em] bg-[#F6F3EC] border border-[#DFD7C8] text-[#6A635A]">
+                          <span className="px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.18em] bg-[#FDFBF2] border border-[#E8DFBE] text-[#6A635A]">
                             {r.guestGroup}
                           </span>
                         )}
                         <span
                           className={`px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.2em] ${
                             r.attending
-                              ? "bg-[#1C2621] text-[#F6F3EC]"
-                              : "bg-[#EFE9DC] text-[#8A5A44]"
+                              ? "bg-[#1D3224] text-[#FDFBF2]"
+                              : "bg-[#F7F1DA] text-[#8A5A44]"
                           }`}
                         >
                           {r.attending
@@ -755,20 +755,20 @@ export default function AdminPage() {
                       </div>
 
                       {r.message && (
-                        <p className="mt-3 p-4 bg-[#F6F3EC] border-l-2 border-[#C4A47C] font-serif italic text-base text-[#1C2621]">
+                        <p className="mt-3 p-4 bg-[#FDFBF2] border-l-2 border-[#F3D34A] font-serif italic text-base text-[#1D3224]">
                           &ldquo;{r.message}&rdquo;
                         </p>
                       )}
                     </div>
 
                     <div className="flex md:flex-col items-end justify-between gap-3 shrink-0">
-                      <span className="font-mono text-[10px] text-[#8A7355]">
+                      <span className="font-mono text-[10px] text-[#9A7B16]">
                         {new Date(r.createdAt).toLocaleDateString("pt-BR")}
                       </span>
                       <button
                         type="button"
                         onClick={() => handleDelete(r.id, "rsvp")}
-                        className="p-2 text-[#8A5A44] hover:bg-[#EFE9DC] transition-colors cursor-pointer"
+                        className="p-2 text-[#8A5A44] hover:bg-[#F7F1DA] transition-colors cursor-pointer"
                         title="Remover"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -787,13 +787,13 @@ export default function AdminPage() {
             {capsule.map((c) => (
               <div
                 key={c.id}
-                className="bg-[#FCFBF8] border border-[#DFD7C8] p-6 flex flex-col justify-between"
+                className="bg-[#FFFEFA] border border-[#E8DFBE] p-6 flex flex-col justify-between"
               >
-                <p className="font-serif italic text-xl text-[#1C2621]">
+                <p className="font-serif italic text-xl text-[#1D3224]">
                   &ldquo;{c.prediction}&rdquo;
                 </p>
-                <div className="mt-6 pt-4 border-t border-[#EFE9DC] flex items-center justify-between">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8A7355]">
+                <div className="mt-6 pt-4 border-t border-[#F7F1DA] flex items-center justify-between">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#9A7B16]">
                     {c.author} · {c.relationship}
                   </span>
                   <button
@@ -815,12 +815,12 @@ export default function AdminPage() {
             {playlist.map((s) => (
               <div
                 key={s.id}
-                className="bg-[#FCFBF8] border border-[#DFD7C8] p-5 flex items-center justify-between gap-4"
+                className="bg-[#FFFEFA] border border-[#E8DFBE] p-5 flex items-center justify-between gap-4"
               >
                 <div className="flex items-center gap-4">
-                  <Music className="w-4 h-4 text-[#9C7E54]" />
+                  <Music className="w-4 h-4 text-[#B8931E]" />
                   <div>
-                    <p className="font-medium text-sm text-[#1C2621]">
+                    <p className="font-medium text-sm text-[#1D3224]">
                       {s.title} — {s.artist}
                     </p>
                     <p className="text-xs text-[#6A635A]">
@@ -829,7 +829,7 @@ export default function AdminPage() {
                   </div>
                 </div>
                 <div className="flex items-center gap-4">
-                  <span className="font-mono text-xs text-[#8A7355]">
+                  <span className="font-mono text-xs text-[#9A7B16]">
                     {s.votes} votos
                   </span>
                   <button
@@ -856,14 +856,14 @@ export default function AdminPage() {
               quizScores.map((q) => (
                 <div
                   key={q.id}
-                  className="bg-[#FCFBF8] border border-[#DFD7C8] p-6 flex items-center gap-4"
+                  className="bg-[#FFFEFA] border border-[#E8DFBE] p-6 flex items-center gap-4"
                 >
-                  <Award className="w-6 h-6 text-[#9C7E54] shrink-0" />
+                  <Award className="w-6 h-6 text-[#B8931E] shrink-0" />
                   <div>
-                    <p className="font-serif text-xl text-[#1C2621]">
+                    <p className="font-serif text-xl text-[#1D3224]">
                       {q.guestName}
                     </p>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8A7355]">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#9A7B16]">
                       {q.score}/{q.total} · {q.title}
                     </p>
                   </div>

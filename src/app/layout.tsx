@@ -46,7 +46,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="bg-[#F6F3EC] text-[#181614] font-sans antialiased selection:bg-[#1C2621] selection:text-[#F6F3EC] overflow-x-hidden">
+      <body className="bg-[#FDFBF2] text-[#1C2119] font-sans antialiased selection:bg-[#F3D34A] selection:text-[#1D3224] overflow-x-hidden">
         {children}
       </body>
     </html>

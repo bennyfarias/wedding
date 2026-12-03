@@ -1,107 +1,136 @@
 "use client";
 
-import { useState } from "react";
+import { Sun, Wind, Footprints } from "lucide-react";
+import {
+  LemonBranchIllustration,
+  LemonIcon,
+  LemonSliceWatermark,
+} from "./SicilianLemonArt";
 
-const SWATCHES = [
+const CORTEJO_NOTES = [
   {
-    name: "Verde Oliva Profundo",
-    hex: "#2D3B32",
-    note: "Inspirado nas árvores e na madeira da Cabana Nº 1.",
+    role: "Testemunhas",
+    colorName: "Azul Bebê",
+    hex: "#B7D7EE",
+    note: "Estarão vestindo tons de azul bebê.",
   },
   {
-    name: "Linho Natural",
-    hex: "#E6DEC9",
-    note: "Tecidos leves e respiráveis para o fim de tarde.",
+    role: "Demoiselles",
+    colorName: "Amarelo Manteiga",
+    hex: "#F6E39C",
+    note: "Estarão vestindo tons de amarelo manteiga.",
   },
   {
-    name: "Areia Dourada",
-    hex: "#C4A47C",
-    note: "O reflexo do sol baixo sobre o campo e o lago.",
+    role: "A Noiva",
+    colorName: "Branco",
+    hex: "#FFFFFF",
+    note: "Reservado com carinho para a noiva.",
+  },
+];
+
+const TIPS = [
+  {
+    icon: Sun,
+    label: "Cerimônia ao ar livre no fim de tarde",
   },
   {
-    name: "Terracota Suave",
-    hex: "#9E785B",
-    note: "Tons terrosos que harmonizam com a natureza.",
+    icon: Wind,
+    label: "Tecidos fluidos, linho e alfaiataria leve",
   },
   {
-    name: "Taupe Quente",
-    hex: "#8C7A6B",
-    note: "Elegância sóbria e atemporal para alfaiataria e vestidos.",
+    icon: Footprints,
+    label: "Saltos blocados ou calçados confortáveis",
   },
 ];
 
 export default function DressCodePalette() {
-  const [selected, setSelected] = useState(SWATCHES[0]);
-
   return (
     <section
       id="traje"
-      className="py-24 px-6 bg-[#F6F3EC] border-b border-[#DFD7C8]"
+      className="relative py-24 md:py-32 px-6 bg-[#FDFBF2] border-b border-[#E8DFBE] overflow-hidden"
     >
-      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+      {/* Decorative Sicilian lemon elements */}
+      <div className="pointer-events-none absolute -top-4 -left-10 opacity-60 hidden lg:block">
+        <LemonBranchIllustration className="w-52 h-auto" />
+      </div>
+      <div className="pointer-events-none absolute -bottom-10 -right-10 opacity-30 hidden md:block">
+        <LemonSliceWatermark className="w-44 h-44" />
+      </div>
+
+      <div className="relative z-10 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-14 items-center">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#8A7355] mb-3">
+          <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#9A7B16] mb-3">
             Guia de Estilo — Dress Code
           </p>
-          <h2 className="font-serif text-4xl sm:text-5xl font-light text-[#1C2621]">
+          <h2 className="font-serif text-4xl sm:text-5xl font-light text-[#1D3224]">
             Esporte Fino Campestre
           </h2>
-          <p className="mt-4 text-sm text-[#6A635A] leading-relaxed">
-            Sugerimos tecidos fluidos, linho, alfaiataria leve e tons naturais.
-            Como a cerimônia acontece ao ar livre no fim de tarde, saltos
-            blocados ou calçados confortáveis são ideais. Pedimos gentilmente
-            que reservem o branco puro para a noiva e o verde sálvia claro para
-            as testemunhas.
+          <p className="mt-4 text-sm text-[#5E5C4E] leading-relaxed">
+            Não definimos uma paleta de cores para os convidados — sinta-se à
+            vontade para escolher a cor com a qual mais se sentir bem. Como a
+            cerimônia acontece ao ar livre no fim de tarde, sugerimos tecidos
+            leves, alfaiataria fluida e calçados confortáveis para aproveitar
+            cada momento no campo.
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-3">
-            {SWATCHES.map((swatch) => {
-              const active = selected.hex === swatch.hex;
-              return (
-                <button
-                  key={swatch.hex}
-                  type="button"
-                  onClick={() => setSelected(swatch)}
-                  aria-label={swatch.name}
-                  className={`group flex items-center gap-3 pr-4 pl-2 py-2 border transition-all cursor-pointer ${
-                    active
-                      ? "border-[#1C2621] bg-[#FCFBF8]"
-                      : "border-[#DFD7C8] hover:border-[#9C7E54]"
-                  }`}
-                >
-                  <span
-                    className="w-6 h-6 block border border-black/10"
-                    style={{ backgroundColor: swatch.hex }}
-                  />
-                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#181614]">
-                    {swatch.name}
-                  </span>
-                </button>
-              );
-            })}
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {TIPS.map(({ icon: Icon, label }) => (
+              <div
+                key={label}
+                className="flex flex-col gap-2.5 p-4 bg-[#FFFEFA] border border-[#E8DFBE]"
+              >
+                <Icon className="w-4 h-4 text-[#9A7B16]" />
+                <span className="text-xs text-[#2B372B] leading-snug">
+                  {label}
+                </span>
+              </div>
+            ))}
           </div>
         </div>
 
-        <div className="bg-[#FCFBF8] border border-[#DFD7C8] p-8 sm:p-10 flex flex-col justify-between min-h-[260px]">
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#8A7355]">
-              Amostra Selecionada
-            </span>
-            <span className="font-mono text-xs text-[#6A635A]">
-              {selected.hex}
-            </span>
+        {/* Informational Cortejo Card (No guest color restriction) */}
+        <div className="relative bg-[#FFFEFA] border border-[#E8DFBE] border-t-2 border-t-[#E8C43A] p-7 sm:p-10 shadow-sm">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#9A7B16]">
+                Apenas para Você Saber
+              </p>
+              <h3 className="font-serif text-2xl sm:text-3xl font-light text-[#1D3224] mt-1.5">
+                Cores do Cortejo
+              </h3>
+            </div>
+            <LemonIcon className="w-7 h-7 shrink-0" />
           </div>
 
-          <div
-            className="w-full h-28 my-6 transition-colors duration-500 border border-black/5"
-            style={{ backgroundColor: selected.hex }}
-          />
+          <p className="mt-3 text-xs sm:text-sm text-[#5E5C4E] leading-relaxed">
+            Sem restrição de cores para os convidados — compartilhamos apenas as
+            tonalidades escolhidas para o nosso cortejo:
+          </p>
 
-          <div>
-            <h3 className="font-serif text-2xl text-[#1C2621]">
-              {selected.name}
-            </h3>
-            <p className="text-sm text-[#6A635A] mt-1">{selected.note}</p>
+          <div className="mt-6 divide-y divide-[#EFE4B8] border-y border-[#EFE4B8]">
+            {CORTEJO_NOTES.map((item) => (
+              <div
+                key={item.role}
+                className="py-4 flex items-center justify-between gap-4"
+              >
+                <div className="flex items-center gap-3.5">
+                  <span
+                    className="w-7 h-7 rounded-full shrink-0 border border-[#1D3224]/15 shadow-inner"
+                    style={{ backgroundColor: item.hex }}
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="font-serif text-xl text-[#1D3224] leading-tight">
+                      {item.role}
+                    </p>
+                    <p className="text-xs text-[#5E5C4E] mt-0.5">{item.note}</p>
+                  </div>
+                </div>
+                <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.18em] px-2.5 py-1 bg-[#FDFBF2] border border-[#E8DFBE] text-[#1D3224]">
+                  {item.colorName}
+                </span>
+              </div>
+            ))}
           </div>
         </div>
       </div>

@@ -7,6 +7,7 @@ import {
   submitRsvpFirebase,
 } from "@/lib/firestoreService";
 import type { InvitedGuest } from "@/lib/guests";
+import { LemonBranchIllustration, LemonIcon } from "./SicilianLemonArt";
 
 export default function RsvpSection() {
   const [name, setName] = useState("");
@@ -80,23 +81,28 @@ export default function RsvpSection() {
   return (
     <section
       id="rsvp"
-      className="py-24 md:py-36 px-5 sm:px-6 bg-[#EFE9DC] border-b border-[#DFD7C8]"
+      className="relative py-24 md:py-36 px-5 sm:px-6 bg-[#F7F1DA] border-b border-[#E8DFBE] overflow-hidden"
     >
-      <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-12 items-start">
+      {/* Decorative Sicilian Lemon branch */}
+      <div className="pointer-events-none absolute -top-4 -right-8 opacity-55 hidden lg:block">
+        <LemonBranchIllustration className="w-56 h-auto" flip />
+      </div>
+
+      <div className="relative z-10 max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-12 items-start">
         {/* Left Editorial Column */}
         <div className="lg:sticky lg:top-28">
-          <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#8A7355] mb-3">
+          <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#9A7B16] mb-3">
             Répondez S&apos;il Vous Plaît
           </p>
-          <h2 className="font-serif text-4xl sm:text-5xl font-light text-[#1C2621]">
+          <h2 className="font-serif text-4xl sm:text-5xl font-light text-[#1D3224]">
             Confirme Sua Presença
           </h2>
-          <p className="mt-4 text-sm text-[#6A635A] leading-relaxed">
+          <p className="mt-4 text-sm text-[#5E5C4E] leading-relaxed">
             Digite seu nome para localizar seu convite na lista oficial de
             Benjamin &amp; Kimberly e confirmar sua presença em segundos.
           </p>
 
-          <div className="mt-8 bg-[#FCFBF8] p-3 border border-[#DFD7C8]">
+          <div className="mt-8 bg-[#FFFEFA] p-3 border border-[#E8DFBE] shadow-sm">
             <div className="aspect-[4/3] overflow-hidden">
               <img
                 src="/images/prewedding-07.jpg"
@@ -104,7 +110,7 @@ export default function RsvpSection() {
                 className="w-full h-full object-cover"
               />
             </div>
-            <div className="pt-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-[#8A7355]">
+            <div className="pt-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-[#9A7B16]">
               <span>Prazo sugerido</span>
               <span>Até 01.03.2027</span>
             </div>
@@ -112,19 +118,19 @@ export default function RsvpSection() {
         </div>
 
         {/* Right Form Card */}
-        <div className="bg-[#FCFBF8] border border-[#DFD7C8] p-6 sm:p-10 shadow-sm">
+        <div className="bg-[#FFFEFA] border border-[#E8DFBE] border-t-2 border-t-[#E8C43A] p-6 sm:p-10 shadow-sm">
           {submitted ? (
             <div className="py-12 text-center">
-              <div className="w-14 h-14 mx-auto bg-[#1C2621] text-[#F6F3EC] flex items-center justify-center mb-6">
+              <div className="w-14 h-14 mx-auto bg-[#1D3224] text-[#F3D34A] flex items-center justify-center mb-6">
                 <Check className="w-6 h-6" />
               </div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#8A7355]">
+              <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#9A7B16]">
                 Confirmação Registrada
               </p>
-              <h3 className="font-serif text-3xl sm:text-4xl text-[#1C2621] mt-3">
+              <h3 className="font-serif text-3xl sm:text-4xl text-[#1D3224] mt-3">
                 Obrigado, {name}
               </h3>
-              <p className="mt-4 text-sm text-[#6A635A] max-w-md mx-auto leading-relaxed">
+              <p className="mt-4 text-sm text-[#5E5C4E] max-w-md mx-auto leading-relaxed">
                 {attending
                   ? "Sua presença foi confirmada com sucesso. Mal podemos esperar para celebrar 10.04.2027 com você."
                   : "Agradecemos por nos avisar. Sentiremos sua falta neste dia especial."}
@@ -136,15 +142,22 @@ export default function RsvpSection() {
                   setName("");
                   setSelectedGuest(null);
                 }}
-                className="mt-8 px-6 py-3 border border-[#1C2621] text-[#1C2621] font-mono text-[10px] uppercase tracking-[0.24em] hover:bg-[#1C2621] hover:text-[#F6F3EC] transition-colors cursor-pointer"
+                className="mt-8 px-6 py-3 border border-[#1D3224] text-[#1D3224] font-mono text-[10px] uppercase tracking-[0.24em] hover:bg-[#1D3224] hover:text-[#FDFBF2] transition-colors cursor-pointer"
               >
                 Confirmar Outro Convidado
               </button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-6">
+              <div className="flex items-center justify-between pb-4 border-b border-[#EFE4B8]">
+                <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#9A7B16]">
+                  Lista Oficial de Convidados
+                </span>
+                <LemonIcon className="w-5 h-5" />
+              </div>
+
               <div>
-                <label className="block font-mono text-[10px] uppercase tracking-[0.22em] text-[#6A635A] mb-3">
+                <label className="block font-mono text-[10px] uppercase tracking-[0.22em] text-[#5E5C4E] mb-3">
                   Você poderá comparecer?
                 </label>
                 <div className="grid grid-cols-2 gap-3">
@@ -153,8 +166,8 @@ export default function RsvpSection() {
                     onClick={() => setAttending(true)}
                     className={`py-3.5 px-4 border text-xs font-mono uppercase tracking-[0.18em] transition-colors cursor-pointer ${
                       attending
-                        ? "bg-[#1C2621] text-[#F6F3EC] border-[#1C2621]"
-                        : "bg-[#F6F3EC] text-[#6A635A] border-[#D9CEBC]"
+                        ? "bg-[#1D3224] text-[#F3D34A] border-[#1D3224]"
+                        : "bg-[#FDFBF2] text-[#5E5C4E] border-[#E2D6A7] hover:border-[#1D3224]"
                     }`}
                   >
                     Sim, estarei lá
@@ -164,8 +177,8 @@ export default function RsvpSection() {
                     onClick={() => setAttending(false)}
                     className={`py-3.5 px-4 border text-xs font-mono uppercase tracking-[0.18em] transition-colors cursor-pointer ${
                       !attending
-                        ? "bg-[#1C2621] text-[#F6F3EC] border-[#1C2621]"
-                        : "bg-[#F6F3EC] text-[#6A635A] border-[#D9CEBC]"
+                        ? "bg-[#1D3224] text-[#F3D34A] border-[#1D3224]"
+                        : "bg-[#FDFBF2] text-[#5E5C4E] border-[#E2D6A7] hover:border-[#1D3224]"
                     }`}
                   >
                     Não poderei ir
@@ -175,7 +188,7 @@ export default function RsvpSection() {
 
               {/* Guest Autocomplete Lookup */}
               <div className="relative">
-                <label className="block font-mono text-[10px] uppercase tracking-[0.22em] text-[#6A635A] mb-2">
+                <label className="block font-mono text-[10px] uppercase tracking-[0.22em] text-[#5E5C4E] mb-2">
                   Seu Nome na Lista *
                 </label>
                 <div className="relative">
@@ -190,14 +203,14 @@ export default function RsvpSection() {
                     }}
                     placeholder="Digite seu nome para buscar seu convite..."
                     autoComplete="off"
-                    className="w-full pl-10 pr-4 py-3.5 bg-[#F6F3EC] border border-[#D9CEBC] text-sm text-[#181614] focus:outline-none focus:border-[#1C2621]"
+                    className="w-full pl-10 pr-4 py-3.5 bg-[#FDFBF2] border border-[#E2D6A7] text-sm text-[#1C2119] focus:outline-none focus:border-[#1D3224]"
                   />
-                  <Search className="w-4 h-4 text-[#8A7355] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Search className="w-4 h-4 text-[#9A7B16] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 </div>
 
                 {selectedGuest && (
-                  <div className="mt-2 inline-flex items-center gap-2 px-3 py-1.5 bg-[#EFE9DC] border border-[#D9CEBC] text-[11px] text-[#1C2621]">
-                    <UserCheck className="w-3.5 h-3.5 text-[#2D3B32]" />
+                  <div className="mt-2 inline-flex items-center gap-2 px-3 py-1.5 bg-[#FBF3C9]/70 border border-[#E2D6A7] text-[11px] text-[#1D3224]">
+                    <UserCheck className="w-3.5 h-3.5 text-[#2B4734]" />
                     <span>
                       Convite localizado:{" "}
                       <strong>{selectedGuest.name}</strong> ·{" "}
@@ -209,25 +222,25 @@ export default function RsvpSection() {
                 {showDropdown && suggestions.length > 0 && (
                   <div
                     data-lenis-prevent
-                    className="absolute left-0 right-0 mt-1 z-30 bg-[#FCFBF8] border border-[#CBBFA8] shadow-xl max-h-56 overflow-y-auto"
+                    className="absolute left-0 right-0 mt-1 z-30 bg-[#FFFEFA] border border-[#D8C785] shadow-xl max-h-56 overflow-y-auto"
                   >
                     {suggestions.map((g) => (
                       <button
                         key={g.id}
                         type="button"
                         onClick={() => handleSelectGuest(g)}
-                        className="w-full px-4 py-3 text-left flex items-center justify-between gap-3 border-b border-[#EFE9DC] last:border-b-0 hover:bg-[#F6F3EC] transition-colors cursor-pointer"
+                        className="w-full px-4 py-3 text-left flex items-center justify-between gap-3 border-b border-[#F7F1DA] last:border-b-0 hover:bg-[#FBF3C9]/50 transition-colors cursor-pointer"
                       >
                         <div>
-                          <p className="text-sm font-medium text-[#1C2621]">
+                          <p className="text-sm font-medium text-[#1D3224]">
                             {g.name}
                           </p>
-                          <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#8A7355]">
+                          <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#9A7B16]">
                             {g.group}
                           </p>
                         </div>
                         {g.status !== "pendente" && (
-                          <span className="font-mono text-[9px] uppercase tracking-[0.16em] px-2 py-0.5 bg-[#EFE9DC] text-[#6A635A]">
+                          <span className="font-mono text-[9px] uppercase tracking-[0.16em] px-2 py-0.5 bg-[#F7F1DA] text-[#5E5C4E]">
                             {g.status === "confirmado"
                               ? "Já confirmado"
                               : "Recusado"}
@@ -246,9 +259,9 @@ export default function RsvpSection() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-4 bg-[#1C2621] text-[#F6F3EC] font-mono text-[11px] uppercase tracking-[0.26em] hover:bg-[#2D3B32] transition-colors flex items-center justify-center gap-2.5 disabled:opacity-50 cursor-pointer"
+                className="w-full py-4 bg-[#1D3224] text-[#FDFBF2] font-mono text-[11px] uppercase tracking-[0.26em] hover:bg-[#2B4734] transition-colors flex items-center justify-center gap-2.5 disabled:opacity-50 cursor-pointer"
               >
-                <Send className="w-3.5 h-3.5" />
+                <Send className="w-3.5 h-3.5 text-[#F3D34A]" />
                 <span>
                   {loading ? "Confirmando..." : "Enviar Confirmação"}
                 </span>

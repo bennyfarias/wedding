@@ -10,7 +10,7 @@ interface Particle {
   vy: number;
   alpha: number;
   phase: number;
-  kind: "mote" | "petal";
+  kind: "mote" | "blossom" | "leaf";
   angle: number;
   spin: number;
 }
@@ -47,18 +47,30 @@ export default function AmbientPetalsCanvas() {
     window.addEventListener("resize", resize);
 
     const count = width < 768 ? 18 : 30;
-    const particles: Particle[] = Array.from({ length: count }, (_, i) => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      r: i % 3 === 0 ? 4 + Math.random() * 4 : 1.2 + Math.random() * 2.2,
-      vx: (Math.random() - 0.5) * 0.22,
-      vy: 0.14 + Math.random() * 0.28,
-      alpha: 0.12 + Math.random() * 0.24,
-      phase: Math.random() * Math.PI * 2,
-      kind: i % 3 === 0 ? "petal" : "mote",
-      angle: Math.random() * Math.PI * 2,
-      spin: (Math.random() - 0.5) * 0.009,
-    }));
+    const particles: Particle[] = Array.from({ length: count }, (_, i) => {
+      const kind: Particle["kind"] =
+        i % 5 === 0 ? "leaf" : i % 3 === 0 ? "blossom" : "mote";
+      return {
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r:
+          kind === "leaf"
+            ? 5 + Math.random() * 3.5
+            : kind === "blossom"
+            ? 4 + Math.random() * 3.5
+            : 1.4 + Math.random() * 2.2,
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: 0.14 + Math.random() * 0.26,
+        alpha:
+          kind === "leaf"
+            ? 0.14 + Math.random() * 0.16
+            : 0.16 + Math.random() * 0.26,
+        phase: Math.random() * Math.PI * 2,
+        kind,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.009,
+      };
+    });
 
     let lastScrollY = window.scrollY;
     let scrollBoost = 0;
@@ -103,14 +115,25 @@ export default function AmbientPetalsCanvas() {
         ctx.translate(p.x, p.y);
         ctx.globalAlpha = p.alpha;
 
-        if (p.kind === "petal") {
+        if (p.kind === "leaf") {
+          // Subtle citrus leaf silhouette
           ctx.rotate(p.angle);
-          ctx.fillStyle = "#C4A47C";
+          ctx.fillStyle = "#3B6B46";
           ctx.beginPath();
-          ctx.ellipse(0, 0, p.r, p.r * 0.42, 0, 0, Math.PI * 2);
+          ctx.moveTo(-p.r, 0);
+          ctx.quadraticCurveTo(0, -p.r * 0.65, p.r, 0);
+          ctx.quadraticCurveTo(0, p.r * 0.65, -p.r, 0);
+          ctx.fill();
+        } else if (p.kind === "blossom") {
+          // Sicilian lemon blossom petal
+          ctx.rotate(p.angle);
+          ctx.fillStyle = "#F3D34A";
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.r, p.r * 0.45, 0, 0, Math.PI * 2);
           ctx.fill();
         } else {
-          ctx.fillStyle = "#D4B98C";
+          // Warm sunlit lemon pollen mote
+          ctx.fillStyle = "#F7DF6E";
           ctx.beginPath();
           ctx.arc(0, 0, p.r, 0, Math.PI * 2);
           ctx.fill();

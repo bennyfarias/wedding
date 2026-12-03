@@ -1,16 +1,20 @@
 import Link from "next/link";
 import { Lock } from "lucide-react";
+import { LemonIcon } from "./SicilianLemonArt";
 
 export default function Footer() {
   return (
-    <footer className="bg-[#141A16] text-[#D9CEBC] py-16 px-6">
+    <footer className="bg-[#15241A] text-[#F7F1DA] py-16 px-6 border-t border-[#2B4734]">
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
         <div className="text-center md:text-left">
-          <p className="font-serif text-3xl text-[#F6F3EC] tracking-[0.14em]">
-            Benjamin <span className="italic text-[#C4A47C]">&amp;</span>{" "}
-            Kimberly
+          <p className="font-serif text-3xl text-[#FDFBF2] tracking-[0.14em] inline-flex items-center gap-3">
+            <LemonIcon className="w-7 h-7 shrink-0" />
+            <span>
+              Benjamin <span className="italic text-[#F3D34A]">&amp;</span>{" "}
+              Kimberly
+            </span>
           </p>
-          <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#8A7355] mt-2">
+          <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#F3D34A]/80 mt-2">
             10 de Abril de 2027 — Save The Date
           </p>
         </div>
@@ -18,14 +22,14 @@ export default function Footer() {
         <div className="flex items-center gap-6">
           <a
             href="#topo"
-            className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#A39B8F] hover:text-[#F6F3EC] transition-colors"
+            className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#B9C2B3] hover:text-[#FDFBF2] transition-colors"
           >
             Voltar ao Topo
           </a>
-          <span className="h-3 w-px bg-[#2D3B32]" />
+          <span className="h-3 w-px bg-[#2B4734]" />
           <Link
             href="/admin"
-            className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-[#C4A47C] hover:text-[#F6F3EC] transition-colors"
+            className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-[#F3D34A] hover:text-[#FDFBF2] transition-colors"
           >
             <Lock className="w-3 h-3" />
             <span>Área dos Noivos</span>

@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { WEDDING_PHOTOS, type WeddingPhoto } from "@/lib/photos";
 import SmoothReveal from "./SmoothReveal";
+import { LemonBranchIllustration } from "./SicilianLemonArt";
 
 const FILTERS: { key: "all" | WeddingPhoto["chapter"]; label: string }[] = [
   { key: "all", label: "Ensaio Completo" },
@@ -52,29 +53,29 @@ function PhotoCard3D({
         onClick={onSelect}
         animate={{ rotateX: tilt.rx, rotateY: tilt.ry }}
         transition={{ type: "spring", stiffness: 160, damping: 22 }}
-        className="group relative bg-[#FCFBF8] p-3 pb-5 border border-[#DFD7C8] shadow-sm hover:shadow-2xl transition-shadow cursor-pointer preserve-3d"
+        className="group relative bg-[#FFFEFA] p-3 pb-5 border border-[#E8DFBE] shadow-sm hover:shadow-2xl transition-shadow cursor-pointer preserve-3d"
       >
-        <div className="relative aspect-[3/4] overflow-hidden bg-[#1C2621]">
+        <div className="relative aspect-[3/4] overflow-hidden bg-[#1D3224]">
           <img
             src={photo.src}
             alt={photo.title}
             loading="lazy"
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#141A16]/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-4">
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#F6F3EC]">
+          <div className="absolute inset-0 bg-gradient-to-t from-[#15241A]/65 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-4">
+            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#FDFBF2]">
               Ampliar Quadro
             </span>
-            <Maximize2 className="w-4 h-4 text-[#F6F3EC]" />
+            <Maximize2 className="w-4 h-4 text-[#F3D34A]" />
           </div>
         </div>
 
         <div className="mt-4 px-1 flex items-baseline justify-between gap-2">
           <div>
-            <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#8A7355]">
+            <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#9A7B16]">
               {photo.frameNumber} — {photo.chapterLabel}
             </p>
-            <h3 className="font-serif text-xl text-[#1C2621] mt-1">
+            <h3 className="font-serif text-xl text-[#1D3224] mt-1">
               {photo.title}
             </h3>
           </div>
@@ -138,11 +139,11 @@ function SwipeableDeck3D({
               }}
               transition={{ type: "spring", stiffness: 210, damping: 24 }}
               whileDrag={{ scale: 1.02, rotateZ: 1.5, cursor: "grabbing" }}
-              className={`absolute inset-0 bg-[#FCFBF8] p-3.5 pb-6 border border-[#DFD7C8] shadow-[0_24px_55px_-18px_rgba(24,22,20,0.28)] ${
+              className={`absolute inset-0 bg-[#FFFEFA] p-3.5 pb-6 border border-[#E8DFBE] shadow-[0_24px_55px_-18px_rgba(29,50,36,0.24)] ${
                 isTop ? "cursor-grab touch-pan-y" : "pointer-events-none"
               }`}
             >
-              <div className="relative w-full h-[380px] sm:h-[420px] overflow-hidden bg-[#1C2621]">
+              <div className="relative w-full h-[380px] sm:h-[420px] overflow-hidden bg-[#1D3224]">
                 <img
                   src={photo.src}
                   alt={photo.title}
@@ -154,7 +155,7 @@ function SwipeableDeck3D({
                     type="button"
                     onClick={() => onOpenLightbox(safeIndex)}
                     aria-label="Ampliar foto"
-                    className="absolute bottom-3 right-3 p-2.5 bg-[#141A16]/75 backdrop-blur-sm text-[#F6F3EC] border border-[#F6F3EC]/25 hover:bg-[#1C2621] transition-colors cursor-pointer"
+                    className="absolute bottom-3 right-3 p-2.5 bg-[#15241A]/80 backdrop-blur-sm text-[#F3D34A] border border-[#F3D34A]/35 hover:bg-[#1D3224] transition-colors cursor-pointer"
                   >
                     <Maximize2 className="w-4 h-4" />
                   </button>
@@ -163,14 +164,14 @@ function SwipeableDeck3D({
 
               <div className="mt-4 px-1 flex items-center justify-between gap-2">
                 <div>
-                  <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#8A7355]">
+                  <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#9A7B16]">
                     {photo.frameNumber} — {photo.chapterLabel}
                   </p>
-                  <h3 className="font-serif text-xl text-[#1C2621] mt-0.5">
+                  <h3 className="font-serif text-xl text-[#1D3224] mt-0.5">
                     {photo.title}
                   </h3>
                 </div>
-                <span className="font-mono text-[10px] text-[#8A7355]">
+                <span className="font-mono text-[10px] text-[#9A7B16]">
                   {safeIndex + 1}/{photos.length}
                 </span>
               </div>
@@ -185,16 +186,16 @@ function SwipeableDeck3D({
           type="button"
           onClick={prev}
           aria-label="Foto anterior"
-          className="w-12 h-12 flex items-center justify-center bg-[#FCFBF8] border border-[#CBBFA8] text-[#1C2621] hover:border-[#1C2621] transition-colors cursor-pointer"
+          className="w-12 h-12 flex items-center justify-center bg-[#FFFEFA] border border-[#D8C785] text-[#1D3224] hover:border-[#1D3224] hover:bg-[#FBF3C9] transition-colors cursor-pointer"
         >
           <ChevronLeft className="w-5 h-5" />
         </button>
 
         <div className="text-center min-w-[170px]">
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#8A7355]">
+          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#9A7B16]">
             Deslize a foto ou toque
           </p>
-          <p className="font-serif italic text-base text-[#1C2621] mt-0.5">
+          <p className="font-serif italic text-base text-[#1D3224] mt-0.5">
             {currentPhoto.caption}
           </p>
         </div>
@@ -203,7 +204,7 @@ function SwipeableDeck3D({
           type="button"
           onClick={next}
           aria-label="Próxima foto"
-          className="w-12 h-12 flex items-center justify-center bg-[#FCFBF8] border border-[#CBBFA8] text-[#1C2621] hover:border-[#1C2621] transition-colors cursor-pointer"
+          className="w-12 h-12 flex items-center justify-center bg-[#FFFEFA] border border-[#D8C785] text-[#1D3224] hover:border-[#1D3224] hover:bg-[#FBF3C9] transition-colors cursor-pointer"
         >
           <ChevronRight className="w-5 h-5" />
         </button>
@@ -239,18 +240,23 @@ export default function Gallery3D() {
   return (
     <section
       id="galeria"
-      className="py-24 md:py-36 px-5 sm:px-6 bg-[#EFE9DC] border-b border-[#DFD7C8]"
+      className="relative py-24 md:py-36 px-5 sm:px-6 bg-[#F7F1DA] border-b border-[#E8DFBE] overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto">
+      {/* Subtle Sicilian lemon sprig in lower-left corner */}
+      <div className="pointer-events-none absolute -bottom-6 -left-10 opacity-45 hidden lg:block">
+        <LemonBranchIllustration className="w-56 h-auto" />
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto">
         <SmoothReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
           <div className="max-w-xl">
-            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#8A7355] mb-3">
+            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#9A7B16] mb-3">
               Interação 02 — Galeria Editorial 3D
             </p>
-            <h2 className="font-serif text-4xl sm:text-5xl font-light text-[#1C2621]">
+            <h2 className="font-serif text-4xl sm:text-5xl font-light text-[#1D3224]">
               Ensaio Pré-Wedding
             </h2>
-            <p className="mt-4 text-sm text-[#6A635A] leading-relaxed">
+            <p className="mt-4 text-sm text-[#5E5C4E] leading-relaxed">
               Explore as 11 fotografias deslizando o baralho em 3D com o dedo ou
               alterne para a grade editorial completa.
             </p>
@@ -258,14 +264,14 @@ export default function Gallery3D() {
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-3">
             {/* View Mode Switcher */}
-            <div className="inline-flex border border-[#CBBFA8] bg-[#F6F3EC] p-1 self-start">
+            <div className="inline-flex border border-[#D8C785] bg-[#FDFBF2] p-1 self-start">
               <button
                 type="button"
                 onClick={() => setViewMode("deck")}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-[10px] font-mono uppercase tracking-[0.18em] transition-colors cursor-pointer ${
                   viewMode === "deck"
-                    ? "bg-[#1C2621] text-[#F6F3EC]"
-                    : "text-[#6A635A] hover:text-[#1C2621]"
+                    ? "bg-[#1D3224] text-[#FDFBF2]"
+                    : "text-[#5E5C4E] hover:text-[#1D3224]"
                 }`}
               >
                 <Layers className="w-3.5 h-3.5" />
@@ -276,8 +282,8 @@ export default function Gallery3D() {
                 onClick={() => setViewMode("grid")}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-[10px] font-mono uppercase tracking-[0.18em] transition-colors cursor-pointer ${
                   viewMode === "grid"
-                    ? "bg-[#1C2621] text-[#F6F3EC]"
-                    : "text-[#6A635A] hover:text-[#1C2621]"
+                    ? "bg-[#1D3224] text-[#FDFBF2]"
+                    : "text-[#5E5C4E] hover:text-[#1D3224]"
                 }`}
               >
                 <LayoutGrid className="w-3.5 h-3.5" />
@@ -299,8 +305,8 @@ export default function Gallery3D() {
                     }}
                     className={`px-3.5 py-2 text-[10px] font-mono uppercase tracking-[0.2em] border transition-colors cursor-pointer ${
                       active
-                        ? "bg-[#1C2621] text-[#F6F3EC] border-[#1C2621]"
-                        : "bg-transparent text-[#3D3833] border-[#CBBFA8] hover:border-[#1C2621]"
+                        ? "bg-[#1D3224] text-[#F3D34A] border-[#1D3224]"
+                        : "bg-[#FDFBF2]/60 text-[#2B372B] border-[#D8C785] hover:border-[#1D3224]"
                     }`}
                   >
                     {item.label}
@@ -338,13 +344,13 @@ export default function Gallery3D() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setActiveIndex(null)}
-            className="fixed inset-0 z-50 bg-[#141A16]/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+            className="fixed inset-0 z-50 bg-[#15241A]/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
           >
             <button
               type="button"
               onClick={() => setActiveIndex(null)}
               aria-label="Fechar"
-              className="absolute top-4 right-4 sm:top-6 sm:right-6 z-10 p-3 text-[#F6F3EC]/85 hover:text-white border border-[#F6F3EC]/25 bg-[#141A16]/60 cursor-pointer"
+              className="absolute top-4 right-4 sm:top-6 sm:right-6 z-10 p-3 text-[#FDFBF2]/85 hover:text-[#F3D34A] border border-[#F3D34A]/30 bg-[#15241A]/70 cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -356,7 +362,7 @@ export default function Gallery3D() {
                 goPrev();
               }}
               aria-label="Foto anterior"
-              className="hidden sm:flex absolute left-6 p-3 text-[#F6F3EC]/80 hover:text-white border border-[#F6F3EC]/20 cursor-pointer"
+              className="hidden sm:flex absolute left-6 p-3 text-[#FDFBF2]/80 hover:text-[#F3D34A] border border-[#F3D34A]/25 cursor-pointer"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
@@ -368,7 +374,7 @@ export default function Gallery3D() {
                 goNext();
               }}
               aria-label="Próxima foto"
-              className="hidden sm:flex absolute right-6 p-3 text-[#F6F3EC]/80 hover:text-white border border-[#F6F3EC]/20 cursor-pointer"
+              className="hidden sm:flex absolute right-6 p-3 text-[#FDFBF2]/80 hover:text-[#F3D34A] border border-[#F3D34A]/25 cursor-pointer"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
@@ -387,9 +393,9 @@ export default function Gallery3D() {
                 if (info.offset.x > 50) goPrev();
               }}
               onClick={(e) => e.stopPropagation()}
-              className="max-w-4xl w-full grid grid-cols-1 md:grid-cols-[1.2fr_0.8fr] bg-[#F6F3EC] overflow-hidden shadow-2xl"
+              className="max-w-4xl w-full grid grid-cols-1 md:grid-cols-[1.2fr_0.8fr] bg-[#FDFBF2] overflow-hidden shadow-2xl border border-[#F3D34A]/30"
             >
-              <div className="bg-[#141A16] max-h-[58vh] md:max-h-[75vh] flex items-center justify-center">
+              <div className="bg-[#15241A] max-h-[58vh] md:max-h-[75vh] flex items-center justify-center">
                 <img
                   src={activePhoto.src}
                   alt={activePhoto.title}
@@ -398,25 +404,25 @@ export default function Gallery3D() {
               </div>
               <div className="p-6 sm:p-8 flex flex-col justify-between">
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#8A7355]">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#9A7B16]">
                     {activePhoto.frameNumber}
                   </p>
-                  <h3 className="font-serif text-2xl sm:text-3xl text-[#1C2621] mt-2 sm:mt-3">
+                  <h3 className="font-serif text-2xl sm:text-3xl text-[#1D3224] mt-2 sm:mt-3">
                     {activePhoto.title}
                   </h3>
-                  <div className="w-10 h-px bg-[#C4A47C] my-4 sm:my-5" />
-                  <p className="text-sm text-[#6A635A] leading-relaxed">
+                  <div className="w-10 h-px bg-[#E8C43A] my-4 sm:my-5" />
+                  <p className="text-sm text-[#5E5C4E] leading-relaxed">
                     {activePhoto.caption}
                   </p>
                 </div>
 
-                <div className="pt-6 mt-6 border-t border-[#DFD7C8] flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-[#8A7355]">
+                <div className="pt-6 mt-6 border-t border-[#E8DFBE] flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-[#9A7B16]">
                   <span>{activePhoto.chapterLabel}</span>
                   <div className="flex items-center gap-3">
                     <button
                       type="button"
                       onClick={goPrev}
-                      className="sm:hidden p-1.5 border border-[#DFD7C8] text-[#1C2621]"
+                      className="sm:hidden p-1.5 border border-[#E8DFBE] text-[#1D3224]"
                       aria-label="Anterior"
                     >
                       <ChevronLeft className="w-4 h-4" />
@@ -427,7 +433,7 @@ export default function Gallery3D() {
                     <button
                       type="button"
                       onClick={goNext}
-                      className="sm:hidden p-1.5 border border-[#DFD7C8] text-[#1C2621]"
+                      className="sm:hidden p-1.5 border border-[#E8DFBE] text-[#1D3224]"
                       aria-label="Próxima"
                     >
                       <ChevronRight className="w-4 h-4" />

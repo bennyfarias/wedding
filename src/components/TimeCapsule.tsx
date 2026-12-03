@@ -47,22 +47,22 @@ export default function TimeCapsule() {
   };
 
   return (
-    <div className="bg-[#FCFBF8] border border-[#DFD7C8] p-6 sm:p-10">
+    <div className="bg-[#FFFEFA] border border-[#E8DFBE] p-6 sm:p-10">
       <div className="flex items-start justify-between gap-4 mb-8">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#8A7355]">
+          <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#9A7B16]">
             Interação 03 — Cápsula do Tempo
           </p>
-          <h3 className="font-serif text-3xl sm:text-4xl font-light text-[#1C2621] mt-2">
+          <h3 className="font-serif text-3xl sm:text-4xl font-light text-[#1D3224] mt-2">
             Votos para 2028
           </h3>
-          <p className="text-sm text-[#6A635A] mt-2 max-w-lg leading-relaxed">
+          <p className="text-sm text-[#5E5C4E] mt-2 max-w-lg leading-relaxed">
             Deixe uma palavra especial para Benjamin &amp; Kimberly abrirem no
             primeiro aniversário de casamento.
           </p>
         </div>
-        <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 border border-[#DFD7C8] font-mono text-[10px] uppercase tracking-[0.2em] text-[#6A635A]">
-          <Lock className="w-3 h-3 text-[#9C7E54]" />
+        <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-[#FBF3C9]/60 border border-[#E8DFBE] font-mono text-[10px] uppercase tracking-[0.2em] text-[#5E5C4E]">
+          <Lock className="w-3 h-3 text-[#9A7B16]" />
           <span>{notes.length} selados</span>
         </div>
       </div>
@@ -71,7 +71,7 @@ export default function TimeCapsule() {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#6A635A] mb-2">
+              <label className="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#5E5C4E] mb-2">
                 Seu Nome
               </label>
               <input
@@ -80,17 +80,17 @@ export default function TimeCapsule() {
                 value={author}
                 onChange={(e) => setAuthor(e.target.value)}
                 placeholder="Ex: Lucas & Mariana"
-                className="w-full px-4 py-3 bg-[#F6F3EC] border border-[#D9CEBC] text-sm text-[#181614] focus:outline-none focus:border-[#1C2621]"
+                className="w-full px-4 py-3 bg-[#FDFBF2] border border-[#E2D6A7] text-sm text-[#1C2119] focus:outline-none focus:border-[#1D3224]"
               />
             </div>
             <div>
-              <label className="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#6A635A] mb-2">
+              <label className="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#5E5C4E] mb-2">
                 Vínculo
               </label>
               <select
                 value={relationship}
                 onChange={(e) => setRelationship(e.target.value)}
-                className="w-full px-4 py-3 bg-[#F6F3EC] border border-[#D9CEBC] text-sm text-[#181614] focus:outline-none focus:border-[#1C2621]"
+                className="w-full px-4 py-3 bg-[#FDFBF2] border border-[#E2D6A7] text-sm text-[#1C2119] focus:outline-none focus:border-[#1D3224]"
               >
                 <option>Amigo(a)</option>
                 <option>Família</option>
@@ -102,7 +102,7 @@ export default function TimeCapsule() {
           </div>
 
           <div>
-            <label className="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#6A635A] mb-2">
+            <label className="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#5E5C4E] mb-2">
               Sua Mensagem para a Cápsula
             </label>
             <textarea
@@ -111,7 +111,7 @@ export default function TimeCapsule() {
               value={prediction}
               onChange={(e) => setPrediction(e.target.value)}
               placeholder="Escreva uma palavra especial para o primeiro ano de casados..."
-              className="w-full px-4 py-3 bg-[#F6F3EC] border border-[#D9CEBC] text-sm text-[#181614] focus:outline-none focus:border-[#1C2621] resize-none"
+              className="w-full px-4 py-3 bg-[#FDFBF2] border border-[#E2D6A7] text-sm text-[#1C2119] focus:outline-none focus:border-[#1D3224] resize-none"
             />
           </div>
 
@@ -120,16 +120,16 @@ export default function TimeCapsule() {
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#1C2621] text-[#F6F3EC] text-[10px] font-mono uppercase tracking-[0.24em] hover:bg-[#2D3B32] transition-colors disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#1D3224] text-[#FDFBF2] text-[10px] font-mono uppercase tracking-[0.24em] hover:bg-[#2B4734] transition-colors disabled:opacity-50 cursor-pointer"
           >
             {saved ? (
               <>
-                <Check className="w-3.5 h-3.5" />
+                <Check className="w-3.5 h-3.5 text-[#F3D34A]" />
                 Selado na Cápsula
               </>
             ) : (
               <>
-                <Send className="w-3.5 h-3.5" />
+                <Send className="w-3.5 h-3.5 text-[#F3D34A]" />
                 {saving ? "Selando..." : "Selar Mensagem"}
               </>
             )}
@@ -143,12 +143,12 @@ export default function TimeCapsule() {
           {notes.map((note) => (
             <div
               key={note.id}
-              className="p-5 bg-[#F6F3EC] border-l-2 border-[#B5956B]"
+              className="p-5 bg-[#FDFBF2] border-l-2 border-[#E8C43A]"
             >
-              <p className="font-serif italic text-lg text-[#1C2621] leading-snug">
+              <p className="font-serif italic text-lg text-[#1D3224] leading-snug">
                 &ldquo;{note.prediction}&rdquo;
               </p>
-              <div className="mt-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-[#8A7355]">
+              <div className="mt-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-[#9A7B16]">
                 <span>{note.author}</span>
                 <span>{note.relationship}</span>
               </div>

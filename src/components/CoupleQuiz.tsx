@@ -117,18 +117,18 @@ export default function CoupleQuiz() {
   };
 
   return (
-    <div className="bg-[#FCFBF8] border border-[#DFD7C8] p-6 sm:p-10">
+    <div className="bg-[#FFFEFA] border border-[#E8DFBE] p-6 sm:p-10">
       <div className="flex items-start justify-between gap-4 mb-8">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#8A7355]">
+          <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#9A7B16]">
             Interação 05 — Quiz Editorial
           </p>
-          <h3 className="font-serif text-3xl sm:text-4xl font-light text-[#1C2621] mt-2">
+          <h3 className="font-serif text-3xl sm:text-4xl font-light text-[#1D3224] mt-2">
             Quanto Você Conhece o Casal?
           </h3>
         </div>
         {!finished && (
-          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#8A7355]">
+          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#9A7B16]">
             0{step + 1} / 0{QUESTIONS.length}
           </span>
         )}
@@ -136,7 +136,7 @@ export default function CoupleQuiz() {
 
       {!finished ? (
         <div>
-          <p className="font-serif text-2xl text-[#181614] mb-6 leading-snug">
+          <p className="font-serif text-2xl text-[#1C2119] mb-6 leading-snug">
             {current.question}
           </p>
 
@@ -145,14 +145,14 @@ export default function CoupleQuiz() {
               const isChosen = selected === idx;
               const isCorrect = idx === current.correct;
               let style =
-                "bg-[#F6F3EC] border-[#D9CEBC] text-[#181614] hover:border-[#1C2621]";
+                "bg-[#FDFBF2] border-[#E2D6A7] text-[#1C2119] hover:border-[#1D3224] hover:bg-[#FBF3C9]/45";
               if (selected !== null) {
                 if (isCorrect) {
-                  style = "bg-[#1C2621] border-[#1C2621] text-[#F6F3EC]";
+                  style = "bg-[#1D3224] border-[#1D3224] text-[#FDFBF2]";
                 } else if (isChosen) {
-                  style = "bg-[#EFE9DC] border-[#8A5A44] text-[#8A5A44]";
+                  style = "bg-[#F7F1DA] border-[#8A5A44] text-[#8A5A44]";
                 } else {
-                  style = "bg-[#F6F3EC] border-[#E6DEC9] text-[#A39B8F]";
+                  style = "bg-[#FDFBF2] border-[#EFE4B8] text-[#9C9A8A]";
                 }
               }
 
@@ -177,14 +177,14 @@ export default function CoupleQuiz() {
               <button
                 type="button"
                 onClick={handleNext}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-[#1C2621] text-[#F6F3EC] font-mono text-[10px] uppercase tracking-[0.24em] hover:bg-[#2D3B32] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-[#1D3224] text-[#FDFBF2] font-mono text-[10px] uppercase tracking-[0.24em] hover:bg-[#2B4734] transition-colors cursor-pointer"
               >
                 <span>
                   {step + 1 < QUESTIONS.length
                     ? "Próxima Pergunta"
                     : "Ver Resultado"}
                 </span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#F3D34A]" />
               </button>
             </div>
           )}
@@ -192,14 +192,14 @@ export default function CoupleQuiz() {
       ) : (
         <div className="py-4">
           <div className="flex items-center gap-4 mb-6">
-            <div className="w-12 h-12 bg-[#1C2621] text-[#C4A47C] flex items-center justify-center">
+            <div className="w-12 h-12 bg-[#1D3224] text-[#F3D34A] flex items-center justify-center">
               <Award className="w-6 h-6" />
             </div>
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#8A7355]">
+              <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#9A7B16]">
                 Resultado — {score} de {QUESTIONS.length} acertos
               </p>
-              <h4 className="font-serif text-3xl text-[#1C2621]">
+              <h4 className="font-serif text-3xl text-[#1D3224]">
                 {getRankTitle(score)}
               </h4>
             </div>
@@ -216,17 +216,17 @@ export default function CoupleQuiz() {
                 value={guestName}
                 onChange={(e) => setGuestName(e.target.value)}
                 placeholder="Seu nome para registrar no painel dos noivos"
-                className="flex-1 px-4 py-3 bg-[#F6F3EC] border border-[#D9CEBC] text-sm text-[#181614] focus:outline-none focus:border-[#1C2621]"
+                className="flex-1 px-4 py-3 bg-[#FDFBF2] border border-[#E2D6A7] text-sm text-[#1C2119] focus:outline-none focus:border-[#1D3224]"
               />
               <button
                 type="submit"
-                className="px-6 py-3 bg-[#1C2621] text-[#F6F3EC] font-mono text-[10px] uppercase tracking-[0.24em] hover:bg-[#2D3B32] cursor-pointer"
+                className="px-6 py-3 bg-[#1D3224] text-[#FDFBF2] font-mono text-[10px] uppercase tracking-[0.24em] hover:bg-[#2B4734] cursor-pointer"
               >
                 Registrar
               </button>
             </form>
           ) : (
-            <p className="text-sm text-[#2D3B32] font-medium">
+            <p className="text-sm text-[#2B4734] font-medium">
               Pontuação registrada com sucesso para Benjamin &amp; Kimberly.
             </p>
           )}
@@ -234,7 +234,7 @@ export default function CoupleQuiz() {
           <button
             type="button"
             onClick={handleReset}
-            className="mt-6 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-[#6A635A] hover:text-[#1C2621] cursor-pointer"
+            className="mt-6 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-[#5E5C4E] hover:text-[#1D3224] cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Jogar Novamente
