@@ -17,6 +17,9 @@ import {
   fetchPlaylistFirebase,
   fetchCapsuleFirebase,
   fetchQuizScoresFirebase,
+  addGuestFirebase,
+  updateGuestFirebase,
+  deleteGuestFirebase,
   updateGuestStatusFirebase,
   deleteRsvpFirebase,
   deleteCapsuleNoteFirebase,
@@ -44,6 +47,10 @@ import {
   Award,
   LogOut,
   CloudUpload,
+  Plus,
+  Pencil,
+  Check,
+  X,
 } from "lucide-react";
 
 const ALLOWED_ADMIN_EMAILS = (
@@ -85,6 +92,26 @@ export default function AdminPage() {
   const [guestStatusFilter, setGuestStatusFilter] = useState<
     "all" | "confirmado" | "pendente" | "recusado" | "likely_no"
   >("all");
+
+  // Add / Edit guest state
+  const [showAddGuest, setShowAddGuest] = useState(false);
+  const [newGuestName, setNewGuestName] = useState("");
+  const [newGuestGroup, setNewGuestGroup] = useState("Família");
+  const [newGuestLikelihood, setNewGuestLikelihood] = useState<
+    "provavel" | "nao"
+  >("provavel");
+  const [newGuestStatus, setNewGuestStatus] = useState<
+    "pendente" | "confirmado" | "recusado"
+  >("pendente");
+  const [guestActionLoading, setGuestActionLoading] = useState(false);
+  const [guestActionError, setGuestActionError] = useState("");
+
+  const [editingGuestId, setEditingGuestId] = useState<string | null>(null);
+  const [editGuestName, setEditGuestName] = useState("");
+  const [editGuestGroup, setEditGuestGroup] = useState("");
+  const [editGuestLikelihood, setEditGuestLikelihood] = useState<
+    "provavel" | "nao"
+  >("provavel");
 
   const [rsvpFilterStatus, setRsvpFilterStatus] = useState<
     "all" | "yes" | "no"
@@ -219,6 +246,140 @@ export default function AdminPage() {
       prev.map((g) => (g.id === guestId ? { ...g, status } : g))
     );
     await updateGuestStatusFirebase(guestId, status).catch(() => {});
+  };
+
+  const handleAddGuest = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmedName = newGuestName.trim();
+    const trimmedGroup = newGuestGroup.trim() || "Família";
+    if (trimmedName.length < 2) {
+      setGuestActionError("Informe o nome do convidado (mínimo 2 caracteres).");
+      return;
+    }
+
+    const norm = (s: string) =>
+      s
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+    const duplicate = guests.find(
+      (g) =>
+        norm(g.name) === norm(trimmedName) &&
+        norm(g.group) === norm(trimmedGroup)
+    );
+    if (duplicate) {
+      setGuestActionError(
+        `Já existe "${duplicate.name}" no grupo "${duplicate.group}". Use outro grupo ou edite o convidado existente.`
+      );
+      return;
+    }
+
+    setGuestActionLoading(true);
+    setGuestActionError("");
+    try {
+      const created = await addGuestFirebase({
+        name: trimmedName,
+        group: trimmedGroup,
+        likelihood: newGuestLikelihood,
+        status: newGuestStatus,
+      });
+      setGuests((prev) => [...prev, created]);
+      setNewGuestName("");
+      setNewGuestLikelihood("provavel");
+      setNewGuestStatus("pendente");
+      setShowAddGuest(false);
+      setSyncMessage(`Convidado "${created.name}" adicionado ao Firebase.`);
+      setTimeout(() => setSyncMessage(""), 3500);
+    } catch {
+      setGuestActionError(
+        "Não foi possível adicionar o convidado. Verifique sua permissão no Firebase."
+      );
+    } finally {
+      setGuestActionLoading(false);
+    }
+  };
+
+  const startEditGuest = (guest: InvitedGuest) => {
+    setEditingGuestId(guest.id);
+    setEditGuestName(guest.name);
+    setEditGuestGroup(guest.group);
+    setEditGuestLikelihood(guest.likelihood);
+    setGuestActionError("");
+  };
+
+  const cancelEditGuest = () => {
+    setEditingGuestId(null);
+    setEditGuestName("");
+    setEditGuestGroup("");
+    setGuestActionError("");
+  };
+
+  const handleSaveEditGuest = async (guestId: string) => {
+    const trimmedName = editGuestName.trim();
+    const trimmedGroup = editGuestGroup.trim() || "Família";
+    if (trimmedName.length < 2) {
+      setGuestActionError("O nome precisa ter pelo menos 2 caracteres.");
+      return;
+    }
+
+    setGuestActionLoading(true);
+    setGuestActionError("");
+    try {
+      await updateGuestFirebase(guestId, {
+        name: trimmedName,
+        group: trimmedGroup,
+        likelihood: editGuestLikelihood,
+      });
+      setGuests((prev) =>
+        prev.map((g) =>
+          g.id === guestId
+            ? {
+                ...g,
+                name: trimmedName,
+                group: trimmedGroup,
+                likelihood: editGuestLikelihood,
+              }
+            : g
+        )
+      );
+      setEditingGuestId(null);
+      setSyncMessage(`Convidado "${trimmedName}" atualizado.`);
+      setTimeout(() => setSyncMessage(""), 3500);
+    } catch {
+      setGuestActionError(
+        "Não foi possível salvar a edição. Verifique sua permissão no Firebase."
+      );
+    } finally {
+      setGuestActionLoading(false);
+    }
+  };
+
+  const handleDeleteGuest = async (guest: InvitedGuest) => {
+    if (
+      !confirm(
+        `Deseja apagar "${guest.name}" (${guest.group}) permanentemente da lista no Firebase?`
+      )
+    ) {
+      return;
+    }
+    setGuestActionLoading(true);
+    setGuestActionError("");
+    try {
+      await deleteGuestFirebase(guest.id);
+      setGuests((prev) => prev.filter((g) => g.id !== guest.id));
+      if (editingGuestId === guest.id) {
+        setEditingGuestId(null);
+      }
+      setSyncMessage(`Convidado "${guest.name}" removido da lista.`);
+      setTimeout(() => setSyncMessage(""), 3500);
+    } catch {
+      setGuestActionError(
+        "Não foi possível apagar o convidado. Verifique sua permissão no Firebase."
+      );
+    } finally {
+      setGuestActionLoading(false);
+    }
   };
 
   const handleDelete = async (
@@ -576,6 +737,23 @@ export default function AdminPage() {
         {/* Official Guest List Tab */}
         {tab === "guests" && (
           <div>
+            <datalist id="guest-groups-datalist">
+              {Array.from(
+                new Set([
+                  ...allGroups,
+                  "Pais",
+                  "Família",
+                  "Testemunha",
+                  "Demoiselle",
+                  "Igreja",
+                  "Amigos",
+                  "Criança",
+                ])
+              ).map((group) => (
+                <option key={group} value={group} />
+              ))}
+            </datalist>
+
             <div className="flex flex-col lg:flex-row gap-3 justify-between mb-6">
               <div className="flex flex-col sm:flex-row gap-3 flex-1">
                 <input
@@ -597,6 +775,17 @@ export default function AdminPage() {
                     </option>
                   ))}
                 </select>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowAddGuest((v) => !v);
+                    setGuestActionError("");
+                  }}
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#1D3224] text-[#F3D34A] font-mono text-[10px] uppercase tracking-[0.18em] hover:bg-[#2B4734] transition-colors cursor-pointer shrink-0"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Adicionar Convidado</span>
+                </button>
               </div>
 
               <div className="flex flex-wrap gap-2">
@@ -625,61 +814,256 @@ export default function AdminPage() {
               </div>
             </div>
 
+            {showAddGuest && (
+              <form
+                onSubmit={handleAddGuest}
+                className="mb-6 bg-[#FFFEFA] border border-[#E2D6A7] border-t-2 border-t-[#E8C43A] p-5 sm:p-6 space-y-4"
+              >
+                <div className="flex items-center justify-between">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#9A7B16]">
+                    Novo Convidado na Lista Oficial
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setShowAddGuest(false)}
+                    className="p-1 text-[#6A635A] hover:text-[#1D3224] cursor-pointer"
+                    aria-label="Fechar formulário"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                  <div>
+                    <label className="block font-mono text-[9px] uppercase tracking-[0.18em] text-[#6A635A] mb-1.5">
+                      Nome *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={newGuestName}
+                      onChange={(e) => setNewGuestName(e.target.value)}
+                      placeholder="Ex: Levi Rocha"
+                      className="w-full px-3.5 py-2.5 bg-[#FDFBF2] border border-[#E2D6A7] text-sm text-[#181614] focus:outline-none focus:border-[#1D3224]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-mono text-[9px] uppercase tracking-[0.18em] text-[#6A635A] mb-1.5">
+                      Grupo / Categoria *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      list="guest-groups-datalist"
+                      value={newGuestGroup}
+                      onChange={(e) => setNewGuestGroup(e.target.value)}
+                      placeholder="Ex: Família, Igreja..."
+                      className="w-full px-3.5 py-2.5 bg-[#FDFBF2] border border-[#E2D6A7] text-sm text-[#181614] focus:outline-none focus:border-[#1D3224]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-mono text-[9px] uppercase tracking-[0.18em] text-[#6A635A] mb-1.5">
+                      Probabilidade
+                    </label>
+                    <select
+                      value={newGuestLikelihood}
+                      onChange={(e) =>
+                        setNewGuestLikelihood(
+                          e.target.value as "provavel" | "nao"
+                        )
+                      }
+                      className="w-full px-3.5 py-2.5 bg-[#FDFBF2] border border-[#E2D6A7] text-sm text-[#181614] focus:outline-none focus:border-[#1D3224]"
+                    >
+                      <option value="provavel">Provável</option>
+                      <option value="nao">Provável: Não</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block font-mono text-[9px] uppercase tracking-[0.18em] text-[#6A635A] mb-1.5">
+                      Status Inicial
+                    </label>
+                    <select
+                      value={newGuestStatus}
+                      onChange={(e) =>
+                        setNewGuestStatus(
+                          e.target.value as
+                            | "pendente"
+                            | "confirmado"
+                            | "recusado"
+                        )
+                      }
+                      className="w-full px-3.5 py-2.5 bg-[#FDFBF2] border border-[#E2D6A7] text-sm text-[#181614] focus:outline-none focus:border-[#1D3224]"
+                    >
+                      <option value="pendente">Pendente</option>
+                      <option value="confirmado">Confirmado</option>
+                      <option value="recusado">Não vai</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <button
+                    type="submit"
+                    disabled={guestActionLoading}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#1D3224] text-[#FDFBF2] font-mono text-[10px] uppercase tracking-[0.2em] hover:bg-[#2B4734] transition-colors cursor-pointer disabled:opacity-50"
+                  >
+                    <Check className="w-3.5 h-3.5 text-[#F3D34A]" />
+                    <span>
+                      {guestActionLoading ? "Salvando..." : "Salvar Convidado"}
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setShowAddGuest(false)}
+                    className="px-4 py-2.5 border border-[#E2D6A7] text-[#6A635A] font-mono text-[10px] uppercase tracking-[0.18em] hover:border-[#1D3224] hover:text-[#1D3224] cursor-pointer"
+                  >
+                    Cancelar
+                  </button>
+                </div>
+              </form>
+            )}
+
+            {guestActionError && (
+              <div className="mb-4 px-4 py-3 bg-[#F4E7E2] text-[#8A3B2E] text-xs border border-[#D8B2A6]">
+                {guestActionError}
+              </div>
+            )}
+
             <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#9A7B16] mb-3">
               Exibindo {filteredGuests.length} de {guests.length} convidados
             </p>
 
             <div className="bg-[#FFFEFA] border border-[#E8DFBE] divide-y divide-[#F7F1DA]">
-              {filteredGuests.map((g) => (
-                <div
-                  key={g.id}
-                  className="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-                >
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="font-serif text-xl text-[#1D3224]">
-                      {g.name}
-                    </span>
-                    <span className="font-mono text-[9px] uppercase tracking-[0.18em] px-2 py-0.5 bg-[#FDFBF2] border border-[#E8DFBE] text-[#6A635A]">
-                      {g.group}
-                    </span>
-                    {g.likelihood === "nao" && (
-                      <span className="font-mono text-[9px] uppercase tracking-[0.16em] px-2 py-0.5 bg-[#F4E7E2] text-[#8A5A44]">
-                        Probabilidade: Não
-                      </span>
+              {filteredGuests.map((g) => {
+                const isEditing = editingGuestId === g.id;
+                return (
+                  <div
+                    key={g.id}
+                    className="px-5 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3"
+                  >
+                    {isEditing ? (
+                      <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 flex-1">
+                        <input
+                          type="text"
+                          value={editGuestName}
+                          onChange={(e) => setEditGuestName(e.target.value)}
+                          placeholder="Nome do convidado"
+                          className="flex-1 min-w-[180px] px-3 py-2 bg-[#FDFBF2] border border-[#1D3224] text-sm text-[#181614] focus:outline-none"
+                        />
+                        <input
+                          type="text"
+                          list="guest-groups-datalist"
+                          value={editGuestGroup}
+                          onChange={(e) => setEditGuestGroup(e.target.value)}
+                          placeholder="Grupo"
+                          className="w-full sm:w-44 px-3 py-2 bg-[#FDFBF2] border border-[#E2D6A7] text-sm text-[#181614] focus:outline-none focus:border-[#1D3224]"
+                        />
+                        <select
+                          value={editGuestLikelihood}
+                          onChange={(e) =>
+                            setEditGuestLikelihood(
+                              e.target.value as "provavel" | "nao"
+                            )
+                          }
+                          className="w-full sm:w-36 px-3 py-2 bg-[#FDFBF2] border border-[#E2D6A7] text-sm text-[#181614] focus:outline-none focus:border-[#1D3224]"
+                        >
+                          <option value="provavel">Provável</option>
+                          <option value="nao">Prob.: Não</option>
+                        </select>
+                        <div className="flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            disabled={guestActionLoading}
+                            onClick={() => handleSaveEditGuest(g.id)}
+                            className="inline-flex items-center gap-1 px-3 py-2 bg-[#1D3224] text-[#F3D34A] font-mono text-[9px] uppercase tracking-[0.16em] hover:bg-[#2B4734] cursor-pointer disabled:opacity-50"
+                          >
+                            <Check className="w-3.5 h-3.5" />
+                            <span>Salvar</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={cancelEditGuest}
+                            className="inline-flex items-center gap-1 px-3 py-2 border border-[#E2D6A7] text-[#6A635A] font-mono text-[9px] uppercase tracking-[0.16em] hover:border-[#1D3224] cursor-pointer"
+                          >
+                            <X className="w-3.5 h-3.5" />
+                            <span>Cancelar</span>
+                          </button>
+                        </div>
+                      </div>
+                    ) : (
+                      <>
+                        <div className="flex flex-wrap items-center gap-2.5">
+                          <span className="font-serif text-xl text-[#1D3224]">
+                            {g.name}
+                          </span>
+                          <span className="font-mono text-[9px] uppercase tracking-[0.18em] px-2 py-0.5 bg-[#FDFBF2] border border-[#E8DFBE] text-[#6A635A]">
+                            {g.group}
+                          </span>
+                          {g.likelihood === "nao" && (
+                            <span className="font-mono text-[9px] uppercase tracking-[0.16em] px-2 py-0.5 bg-[#F4E7E2] text-[#8A5A44]">
+                              Probabilidade: Não
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                          {(
+                            [
+                              { key: "confirmado", label: "Confirmado" },
+                              { key: "pendente", label: "Pendente" },
+                              { key: "recusado", label: "Não vai" },
+                            ] as const
+                          ).map((opt) => {
+                            const active = g.status === opt.key;
+                            return (
+                              <button
+                                key={opt.key}
+                                type="button"
+                                onClick={() =>
+                                  handleGuestStatusChange(g.id, opt.key)
+                                }
+                                className={`px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.16em] border transition-colors cursor-pointer ${
+                                  active
+                                    ? opt.key === "confirmado"
+                                      ? "bg-[#1D3224] text-[#FDFBF2] border-[#1D3224]"
+                                      : opt.key === "recusado"
+                                      ? "bg-[#8A5A44] text-[#FDFBF2] border-[#8A5A44]"
+                                      : "bg-[#F3D34A] text-[#15241A] border-[#F3D34A]"
+                                    : "bg-transparent text-[#6A635A] border-[#E8DFBE] hover:border-[#1D3224]"
+                                }`}
+                              >
+                                {opt.label}
+                              </button>
+                            );
+                          })}
+
+                          <span className="hidden sm:inline-block h-4 w-px bg-[#E8DFBE] mx-1" />
+
+                          <button
+                            type="button"
+                            onClick={() => startEditGuest(g)}
+                            title="Editar nome, grupo ou probabilidade"
+                            aria-label={`Editar ${g.name}`}
+                            className="p-1.5 border border-[#E8DFBE] text-[#5E5C4E] hover:border-[#1D3224] hover:text-[#1D3224] transition-colors cursor-pointer"
+                          >
+                            <Pencil className="w-3.5 h-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            disabled={guestActionLoading}
+                            onClick={() => handleDeleteGuest(g)}
+                            title="Apagar convidado"
+                            aria-label={`Apagar ${g.name}`}
+                            className="p-1.5 border border-[#E8DFBE] text-[#8A5A44] hover:border-[#8A5A44] hover:bg-[#F4E7E2] transition-colors cursor-pointer disabled:opacity-50"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </>
                     )}
                   </div>
-
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    {(
-                      [
-                        { key: "confirmado", label: "Confirmado" },
-                        { key: "pendente", label: "Pendente" },
-                        { key: "recusado", label: "Não vai" },
-                      ] as const
-                    ).map((opt) => {
-                      const active = g.status === opt.key;
-                      return (
-                        <button
-                          key={opt.key}
-                          type="button"
-                          onClick={() => handleGuestStatusChange(g.id, opt.key)}
-                          className={`px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.16em] border transition-colors cursor-pointer ${
-                            active
-                              ? opt.key === "confirmado"
-                                ? "bg-[#1D3224] text-[#FDFBF2] border-[#1D3224]"
-                                : opt.key === "recusado"
-                                ? "bg-[#8A5A44] text-[#FDFBF2] border-[#8A5A44]"
-                                : "bg-[#F3D34A] text-[#15241A] border-[#F3D34A]"
-                              : "bg-transparent text-[#6A635A] border-[#E8DFBE] hover:border-[#1D3224]"
-                          }`}
-                        >
-                          {opt.label}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         )}

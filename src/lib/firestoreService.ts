@@ -93,10 +93,11 @@ export async function seedOfficialGuestsToFirestore(): Promise<number> {
 
   const batch = writeBatch(firestore);
 
-  // Remove old docs whose IDs are outside the new official list
+  // Remove old docs whose IDs are outside the new official list,
+  // while preserving custom guests manually added through the /admin panel.
   const newIds = new Set(INITIAL_GUEST_LIST.map((g) => g.id));
   for (const d of existing.docs) {
-    if (!newIds.has(d.id)) {
+    if (!newIds.has(d.id) && !d.id.startsWith("guest-custom-")) {
       batch.delete(d.ref);
     }
   }
@@ -135,6 +136,50 @@ export async function searchGuestsFirebase(
   if (q.length < 2) return [];
   const all = await fetchAllGuests();
   return all.filter((g) => normalize(g.name).includes(q)).slice(0, 12);
+}
+
+export async function addGuestFirebase(payload: {
+  name: string;
+  group: string;
+  likelihood: "provavel" | "nao";
+  status?: "pendente" | "confirmado" | "recusado";
+}): Promise<InvitedGuest> {
+  const id = `guest-custom-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+  const status = payload.status || "pendente";
+  const confirmedAt = status === "pendente" ? "" : new Date().toISOString();
+  const data: Omit<InvitedGuest, "id"> = {
+    name: payload.name.trim(),
+    group: payload.group.trim() || "Família",
+    status,
+    likelihood: payload.likelihood,
+    ...(confirmedAt ? { confirmedAt } : {}),
+  };
+  await setDoc(doc(firestore, "guests", id), data);
+  return { id, ...data };
+}
+
+export async function updateGuestFirebase(
+  guestId: string,
+  updates: {
+    name: string;
+    group: string;
+    likelihood: "provavel" | "nao";
+  }
+): Promise<void> {
+  const ref = doc(firestore, "guests", guestId);
+  await setDoc(
+    ref,
+    {
+      name: updates.name.trim(),
+      group: updates.group.trim() || "Família",
+      likelihood: updates.likelihood,
+    },
+    { merge: true }
+  );
+}
+
+export async function deleteGuestFirebase(guestId: string): Promise<void> {
+  await deleteDoc(doc(firestore, "guests", guestId));
 }
 
 export async function updateGuestStatusFirebase(
