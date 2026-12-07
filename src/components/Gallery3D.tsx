@@ -60,6 +60,7 @@ function PhotoCard3D({
             src={photo.src}
             alt={photo.title}
             loading="lazy"
+            style={{ objectPosition: photo.objectPosition ?? "center" }}
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#15241A]/65 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-4">
@@ -110,8 +111,12 @@ function SwipeableDeck3D({
     }
   };
 
-  // Show top 3 cards in a tactile 3D stack
-  const stackOffsets = [2, 1, 0];
+  // Show up to top 3 cards in a tactile 3D stack
+  const stackCount = Math.min(3, photos.length);
+  const stackOffsets = Array.from(
+    { length: stackCount },
+    (_, i) => stackCount - 1 - i
+  );
   const currentPhoto = photos[safeIndex];
 
   return (
@@ -148,6 +153,7 @@ function SwipeableDeck3D({
                   src={photo.src}
                   alt={photo.title}
                   draggable={false}
+                  style={{ objectPosition: photo.objectPosition ?? "center" }}
                   className="w-full h-full object-cover pointer-events-none"
                 />
                 {isTop && (
@@ -257,7 +263,7 @@ export default function Gallery3D() {
               Ensaio Pré-Wedding
             </h2>
             <p className="mt-4 text-sm text-[#5E5C4E] leading-relaxed">
-              Explore as 11 fotografias deslizando o baralho em 3D com o dedo ou
+              Explore as {WEDDING_PHOTOS.length} fotografias deslizando o baralho em 3D com o dedo ou
               alterne para a grade editorial completa.
             </p>
           </div>

@@ -92,7 +92,7 @@ export default function Hero3D() {
         <img
           src="/images/prewedding-01.jpg"
           alt="Benjamin e Kimberly ao entardecer"
-          className="w-full h-full object-cover object-center opacity-55"
+          className="w-full h-full object-cover object-[50%_28%] opacity-55"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#15241A]/75 via-[#18291E]/35 to-[#15241A]" />
         {/* Warm sunlit Sicilian lemon radial glow */}
@@ -126,7 +126,7 @@ export default function Hero3D() {
           <img
             src="/images/prewedding-04.jpg"
             alt="Benjamin e Kimberly no lago"
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover object-[50%_25%]"
           />
         </div>
         <div className="mt-3 flex items-center justify-between text-[#2B372B]">
@@ -154,7 +154,7 @@ export default function Hero3D() {
           <img
             src="/images/prewedding-11.jpg"
             alt="Benjamin e Kimberly na cabana"
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover object-[50%_20%]"
           />
         </div>
         <div className="mt-3 flex items-center justify-between text-[#2B372B]">
@@ -234,7 +234,7 @@ export default function Hero3D() {
               <img
                 src="/images/prewedding-04.jpg"
                 alt="Benjamin e Kimberly no lago"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-[50%_25%]"
               />
             </div>
           </motion.div>
@@ -254,7 +254,7 @@ export default function Hero3D() {
               <img
                 src="/images/prewedding-11.jpg"
                 alt="Benjamin e Kimberly na cabana"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-[50%_20%]"
               />
             </div>
           </motion.div>

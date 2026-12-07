@@ -162,7 +162,7 @@ export default function RsvpSection() {
               <img
                 src="/images/prewedding-07.jpg"
                 alt="Benjamin e Kimberly sentados na varanda da cabana"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-[50%_46%]"
               />
             </div>
             <div className="pt-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-[#9A7B16]">
