@@ -16,9 +16,9 @@ export const metadata: Metadata = {
       "Convite interativo 3D, ensaio pré-wedding e confirmação de presença.",
     images: [
       {
-        url: "/images/prewedding-01.jpg",
-        width: 1200,
-        height: 1600,
+        url: "/images/ensaio-02.jpg",
+        width: 683,
+        height: 1024,
         alt: "Benjamin e Kimberly — Ensaio Pré-Wedding",
       },
     ],

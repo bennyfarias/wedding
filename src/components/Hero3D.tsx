@@ -90,9 +90,9 @@ export default function Hero3D() {
         className="absolute inset-0 z-0 will-change-transform"
       >
         <img
-          src="/images/prewedding-01.jpg"
-          alt="Benjamin e Kimberly ao entardecer"
-          className="w-full h-full object-cover object-[50%_28%] opacity-55"
+          src="/images/ensaio-01.jpg"
+          alt="Benjamin e Kimberly correndo de mãos dadas no campo"
+          className="w-full h-full object-cover object-center opacity-55"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#15241A]/75 via-[#18291E]/35 to-[#15241A]" />
         {/* Warm sunlit Sicilian lemon radial glow */}
@@ -124,17 +124,17 @@ export default function Hero3D() {
       >
         <div className="aspect-[3/4] overflow-hidden bg-[#1D3224]">
           <img
-            src="/images/prewedding-04.jpg"
-            alt="Benjamin e Kimberly no lago"
-            className="w-full h-full object-cover object-[50%_25%]"
+            src="/images/ensaio-02.jpg"
+            alt="Benjamin e Kimberly à luz de velas na beira do lago"
+            className="w-full h-full object-cover object-[50%_45%]"
           />
         </div>
         <div className="mt-3 flex items-center justify-between text-[#2B372B]">
           <span className="font-mono text-[9px] tracking-[0.2em] uppercase">
-            LAGO — 04
+            LAGO — VELAS
           </span>
           <span className="font-serif italic text-xs text-[#9A7B16]">
-            Outono
+            Entardecer
           </span>
         </div>
       </motion.div>
@@ -152,14 +152,14 @@ export default function Hero3D() {
       >
         <div className="aspect-[3/4] overflow-hidden bg-[#1D3224]">
           <img
-            src="/images/prewedding-11.jpg"
-            alt="Benjamin e Kimberly na cabana"
-            className="w-full h-full object-cover object-[50%_20%]"
+            src="/images/ensaio-03.jpg"
+            alt="Benjamin e Kimberly exibindo a aliança no lago"
+            className="w-full h-full object-cover object-[50%_80%]"
           />
         </div>
         <div className="mt-3 flex items-center justify-between text-[#2B372B]">
           <span className="font-mono text-[9px] tracking-[0.2em] uppercase">
-            CABANA 01
+            O SIM
           </span>
           <span className="font-serif italic text-xs text-[#9A7B16]">
             Save the Date
@@ -232,9 +232,9 @@ export default function Hero3D() {
           >
             <div className="aspect-[3/4] overflow-hidden">
               <img
-                src="/images/prewedding-04.jpg"
-                alt="Benjamin e Kimberly no lago"
-                className="w-full h-full object-cover object-[50%_25%]"
+                src="/images/ensaio-02.jpg"
+                alt="Benjamin e Kimberly à luz de velas na beira do lago"
+                className="w-full h-full object-cover object-[50%_45%]"
               />
             </div>
           </motion.div>
@@ -252,9 +252,9 @@ export default function Hero3D() {
           >
             <div className="aspect-[3/4] overflow-hidden">
               <img
-                src="/images/prewedding-11.jpg"
-                alt="Benjamin e Kimberly na cabana"
-                className="w-full h-full object-cover object-[50%_20%]"
+                src="/images/ensaio-03.jpg"
+                alt="Benjamin e Kimberly exibindo a aliança no lago"
+                className="w-full h-full object-cover object-[50%_80%]"
               />
             </div>
           </motion.div>
