@@ -51,7 +51,7 @@ export default function InteractiveEnvelope3D() {
             Interação 01 — Papelaria Digital 3D
           </p>
           <h2 className="font-serif text-4xl sm:text-5xl font-light text-[#1D3224]">
-            O Convite Oficial
+            Pré-convite
           </h2>
           <p className="mt-4 text-sm text-[#5E5C4E] leading-relaxed">
             {opened
